@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+out/
+target/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vs/
+obj/
+*.user
