@@ -14,15 +14,18 @@
 <meta property="og:url" content="https://qingfeng-522.site/">
 <meta property="og:title" content="吕浩 · 个人网站">
 <meta property="og:description" content="吕浩，上海建桥学院计算机科学与技术 2027 届。端侧协议、后端接口与前端界面，做能跑起来的系统。">
+<meta property="og:image" content="https://qingfeng-522.site/seasons/autumn.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="吕浩 · 个人网站">
+<meta name="twitter:image" content="https://qingfeng-522.site/seasons/autumn.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307080a'/%3E%3Ccircle cx='10' cy='16' r='3' fill='%23d6f25c'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<!-- 字体改用系统字族：原 webfont 为 4.79MB 全量中文 TTF，首屏代价过高 -->
 <style>
 :root{
   --bg:#07080a;--ink:#f4f1ea;--muted:#b7b1a6;--line:rgba(255,255,255,.12);
   --lime:#d6f25c;--card:#121418;
-  --serif:"Noto Serif SC",Songti SC,STSong,serif;
-  --sans:"Noto Sans SC","Microsoft YaHei",sans-serif;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC",sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -44,13 +47,14 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .nav-links a.active,.nav-links a:hover{color:#fff}
 .nav-cta{font-size:12px;letter-spacing:.12em;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 14px}
 
-.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(120% 90% at 22% 8%,#2b2117 0%,#0b0a09 62%,#07080a 100%)}
 .skies{position:absolute;inset:0}
-.sky{position:absolute;inset:0;opacity:0;animation:season 16s infinite;background-size:cover;background-position:center 40%}
-.sky:nth-child(1){animation-delay:-1.2s;background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18) 55%,rgba(0,0,0,.35)),url("seasons/autumn.jpg")}
-.sky:nth-child(2){animation-delay:4s;background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18) 55%,rgba(0,0,0,.35)),url("seasons/summer.jpg")}
-.sky:nth-child(3){animation-delay:8s;background-image:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.2) 55%,rgba(0,0,0,.4)),url("seasons/winter.jpg")}
-.sky:nth-child(4){animation-delay:12s;background-image:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.18) 55%,rgba(0,0,0,.38)),url("seasons/spring.jpg")}
+.sky{position:absolute;inset:0;opacity:0;animation:season 16s infinite;background-size:cover;background-position:center 40%;background-repeat:no-repeat}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18) 55%,rgba(0,0,0,.35))}
+.sky:nth-child(1){animation-delay:-1.2s;background-image:radial-gradient(120% 100% at 32% 6%,#4b3417 0%,#1a140d 55%,#0a0908 100%)}
+.sky:nth-child(2){animation-delay:4s;background-image:radial-gradient(120% 100% at 28% 4%,#1b3a25 0%,#0f1c14 55%,#080b09 100%)}
+.sky:nth-child(3){animation-delay:8s;background-image:radial-gradient(120% 100% at 34% 2%,#24384a 0%,#121a22 55%,#080a0c 100%)}
+.sky:nth-child(4){animation-delay:12s;background-image:radial-gradient(120% 100% at 30% 8%,#2c4220 0%,#16200f 55%,#080a07 100%)}
 @keyframes season{
   0%{opacity:0} 5%{opacity:1} 22%{opacity:1} 28%{opacity:0} 100%{opacity:0}
 }
@@ -355,6 +359,27 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
     },{threshold:0.35});
     for(var m=0;m<sections.length;m++) so.observe(sections[m]);
   }
+})();
+</script>
+<script>
+/* 四季实拍背景：首屏先用同色系渐变，页面空闲后再逐张加载 webp，慢网也不空白 */
+(function(){
+  var skies=document.querySelectorAll('.skies .sky');
+  if(!skies.length) return;
+  var conn=navigator.connection||{};
+  if(conn.saveData===true) return;
+  var srcs=['seasons/autumn.webp','seasons/summer.webp','seasons/winter.webp','seasons/spring.webp'];
+  function load(i){
+    if(i>=skies.length) return;
+    var img=new Image();
+    img.decoding='async';
+    img.onload=function(){ skies[i].style.backgroundImage='url("'+srcs[i]+'")'; };
+    img.onloadend=function(){ setTimeout(function(){ load(i+1); },700); };
+    img.src=srcs[i];
+  }
+  function start(){ setTimeout(function(){ load(0); },1200); }
+  if(document.readyState==='complete') start();
+  else window.addEventListener('load',start);
 })();
 </script>
 </body>
