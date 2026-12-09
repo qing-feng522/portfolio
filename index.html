@@ -208,6 +208,7 @@ ul{list-style:none}
   color:var(--accent-deep);border-bottom:1px solid #cfdce2;padding-bottom:6px;transition:all .25s ease;
 }
 .mail:hover{color:var(--accent);border-color:var(--accent)}
+.contact-more{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
 .contact-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:34px}
 .contact-meta span{font-size:12.5px;color:var(--muted);letter-spacing:.06em}
 .contact-meta span b{color:var(--ink-soft);font-weight:500}
@@ -215,6 +216,8 @@ ul{list-style:none}
 /* 页脚 */
 .foot{max-width:1000px;margin:0 auto;padding:26px 28px 44px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .foot span{font-size:11.5px;color:#9aa4a8;letter-spacing:.08em}
+.foot a{color:#7f8b90;border-bottom:1px solid #dfe5e7;transition:all .25s ease}
+.foot a:hover{color:var(--accent-deep);border-color:var(--accent)}
 
 /* 动效 */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
@@ -576,6 +579,9 @@ ul{list-style:none}
     <h2>有合适的岗位，<br>欢迎直接发邮件</h2>
     <p>实习、校招、项目合作都可以。我一般当天回，附上岗位描述我会先看一遍再回复。</p>
     <a class="mail" href="mailto:19170280415@163.com">19170280415@163.com</a>
+    <div class="contact-more">
+      <a class="btn btn-ghost" href="https://github.com/qing-feng522" target="_blank" rel="noopener noreferrer"><span>GitHub · qing-feng522</span></a>
+    </div>
     <div class="contact-meta">
       <span>所在地 <b>上海</b></span>
       <span>到岗 <b>可即时实习</b></span>
@@ -588,7 +594,7 @@ ul{list-style:none}
 
 <footer class="foot">
   <span>吕浩 · 个人作品集</span>
-  <span>最后更新 2026.12</span>
+  <span><a href="https://github.com/qing-feng522" target="_blank" rel="noopener noreferrer">GitHub</a> · 最后更新 2026.12</span>
 </footer>
 
 <script>
