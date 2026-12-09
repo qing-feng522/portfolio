@@ -55,12 +55,8 @@ button,summary{font-family:inherit;color:inherit}
 
 .hero{position:relative;min-height:100dvh;display:flex;align-items:flex-end;overflow:hidden}
 .skies{position:absolute;inset:0}
-.sky{position:absolute;inset:0;opacity:0;animation:season 16s infinite;background-size:cover;background-position:center 40%}
-.sky:nth-child(1){animation-delay:-1.2s;background-image:linear-gradient(90deg,rgba(16,17,14,.78),rgba(16,17,14,.16) 58%,rgba(16,17,14,.42)),url("seasons/autumn.jpg")}
-.sky:nth-child(2){animation-delay:4s;background-image:linear-gradient(90deg,rgba(16,17,14,.78),rgba(16,17,14,.16) 58%,rgba(16,17,14,.42)),url("seasons/summer.jpg")}
-.sky:nth-child(3){animation-delay:8s;background-image:linear-gradient(90deg,rgba(16,17,14,.74),rgba(16,17,14,.18) 58%,rgba(16,17,14,.46)),url("seasons/winter.jpg")}
-.sky:nth-child(4){animation-delay:12s;background-image:linear-gradient(90deg,rgba(16,17,14,.74),rgba(16,17,14,.16) 58%,rgba(16,17,14,.44)),url("seasons/spring.jpg")}
-@keyframes season{0%{opacity:0}5%{opacity:1}22%{opacity:1}28%{opacity:0}100%{opacity:0}}
+.sky{position:absolute;inset:0;opacity:0;background-size:cover;background-position:center 40%;transition:opacity 1.1s ease}
+.sky.on{opacity:1}
 .veil{position:absolute;inset:auto 0 0 0;height:34vh;background:linear-gradient(to top,var(--bg),transparent);z-index:1}
 .hero-copy{position:relative;z-index:2;padding:0 8vw 12vh;max-width:920px;min-width:0}
 .kicker{font-size:12px;letter-spacing:.28em;color:rgba(243,239,230,.72);margin-bottom:18px}
@@ -78,7 +74,7 @@ button,summary{font-family:inherit;color:inherit}
 
 .block{padding:88px 8vw}
 .block h2{font-family:var(--serif);font-size:clamp(32px,4vw,52px);font-weight:600;letter-spacing:.04em;overflow-wrap:anywhere}
-.work{border-top:1px solid var(--line)}
+.work{margin-top:28px}
 .work summary{
   display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:baseline;
   padding:22px 0;cursor:pointer;list-style:none;min-height:44px;
@@ -92,22 +88,20 @@ button,summary{font-family:inherit;color:inherit}
 .panel p{color:#d8d2c6;font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .tags li{font-size:12px;border:1px solid var(--line);color:#ddd6cb;border-radius:999px;padding:4px 10px}
-.panel li{color:#c9c2b6;font-size:14px;margin-top:8px;padding-left:12px;position:relative}
-.panel li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:1px;background:var(--lime)}
+.panel li{color:#c9c2b6;font-size:14px;margin-top:8px}
 
 .about-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;margin-top:28px}
 .about-grid p{color:#d5cfc4;margin-bottom:16px}
 .about-grid strong{color:var(--ink);font-weight:500}
-.facts div{padding:14px 0;border-bottom:1px solid var(--line)}
-.facts div:first-child{border-top:1px solid var(--line)}
+.facts div{padding:8px 0 14px}
 .facts span{display:block;font-size:12px;letter-spacing:.16em;color:#8d877c}
 .next{margin-top:36px;display:grid;gap:0}
-.next article{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.next article{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:10px 0 18px}
 .next h3{font-family:var(--serif);font-size:18px;font-weight:600}
 .next p{color:#b7b1a6;font-size:14px}
 
 .skills{display:grid;gap:0;margin-top:8px}
-.skill{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.skill{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start;padding:8px 0 16px}
 .skill b{font-family:var(--serif);font-weight:600}
 .skill span{display:block;font-size:11px;letter-spacing:.16em;color:#8d877c;font-weight:400}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
@@ -140,19 +134,18 @@ button,summary{font-family:inherit;color:inherit}
   .foot{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){
-  .sky{animation:none;opacity:0}
-  .sky:first-child{opacity:1}
+  .sky{transition:none}
   html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#work">跳到作品</a>
+<a class="skip" href="#about">跳到正文</a>
 <header class="nav">
   <a class="logo" href="#top"><i></i>吕浩</a>
   <nav class="nav-links" aria-label="页面导航">
-    <a href="#work">作品</a>
     <a href="#about">关于</a>
+    <a href="#work">作品</a>
     <a href="#contact">联系</a>
   </nav>
   <a class="nav-cta" href="mailto:19170280415@163.com">发邮件</a>
@@ -173,7 +166,37 @@ button,summary{font-family:inherit;color:inherit}
         <a class="btn btn-ghost" href="#contact">联系我</a>
       </div>
     </div>
-    <div class="season-ui"><span id="season">秋</span><span class="dots" id="dots" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b></span></div>
+    <div class="season-ui"><span id="season"></span><span class="dots" id="dots" aria-hidden="true"><b></b><b></b><b></b><b></b></span></div>
+  </section>
+
+  <section class="block" id="about">
+    <h2>先跑起来，再把误差讲清楚</h2>
+    <div class="about-grid">
+      <div>
+        <p>我是上海建桥学院计算机科学与技术专业的本科生，2027 届。习惯是<strong>先把东西跑起来，再回头优化</strong>。项目里遇到看不懂的接口，就写最小例子跑一遍，跑通了再谈设计。</p>
+        <p>技术上偏系统方向：在 <strong>OpenHarmony</strong> 上写过终端侧的 C 与 App 侧的 ArkTS，自己定过 TCP 帧协议，帧里有帧头、长度、CRC16、分片和 ACK 重发。也用 STM32 配合视觉模块做过测量装置，把误差压到毫米和毫安级。后端侧的 MySQL 建模、接口联调、Python 数据处理都有项目经历。</p>
+        <p>课外的另一半是学生工作：班长、辅导员助理、院团委外联部部长、党建中心监督考核部部长。这些事练出来的是<strong>把多方时间和诉求对齐，然后按时交付</strong>的能力。</p>
+      </div>
+      <div class="facts">
+        <div><span>院校</span>上海建桥学院 · 计算机科学与技术</div>
+        <div><span>学业</span>学年 GPA 3.80 / 4.0，专业前 5%</div>
+        <div><span>证书</span>CET-4，全国计算机等级考试二级（C 语言）</div>
+        <div><span>方向</span>端侧开发，后端基础，前端工程</div>
+        <div><span>状态</span>在上海，可即时到岗实习</div>
+      </div>
+    </div>
+    <div class="next">
+      <article><h3>把毕设做完、做扎实</h3><p>智能拼豆引导系统收尾：终端侧协议联调稳定、App 侧图纸生成可用，然后写好论文、过答辩。</p></article>
+      <article><h3>找到对口的技术实习</h3><p>方向优先后端、端侧、嵌入式软件。要能真正写进业务代码的岗位，而不是做样子的实习。</p></article>
+      <article><h3>补上两块短板</h3><p>英语过 CET-6。把 React 与 Spring 从看懂推进到能写，配套一个小项目落下来。</p></article>
+    </div>
+    <div class="skills" style="margin-top:48px">
+      <div class="skill"><b>端侧<span>写过项目</span></b><div class="pills"><i>C</i><i>OpenHarmony</i><i>ArkTS / ArkUI</i><i>外设驱动与联调</i><i>STM32</i></div></div>
+      <div class="skill"><b>后端<span>写过项目</span></b><div class="pills"><i>Java</i><i>Python</i><i>MySQL 三表建模</i><i>TCP / HTTP</i><i class="soft">Spring / MyBatis · 学习中</i></div></div>
+      <div class="skill"><b>前端<span>写过项目</span></b><div class="pills"><i>TypeScript</i><i>Vite</i><i>HTML / CSS</i><i>微信小程序</i><i class="soft">React · 学习中</i></div></div>
+      <div class="skill"><b>工具<span>日常在用</span></b><div class="pills"><i>Git</i><i>Docker 基础使用</i><i>Qt / PyQt</i><i>AI 辅助编码</i></div></div>
+    </div>
+    <p class="note">这里只写真正写过项目的东西。标「学习中」的是能看懂代码，但还没有完整项目落地的部分。</p>
   </section>
 
   <section class="block" id="work">
@@ -263,36 +286,6 @@ button,summary{font-family:inherit;color:inherit}
     </div>
   </section>
 
-  <section class="block" id="about">
-    <h2>先跑起来，再把误差讲清楚</h2>
-    <div class="about-grid">
-      <div>
-        <p>我是上海建桥学院计算机科学与技术专业的本科生，2027 届。习惯是<strong>先把东西跑起来，再回头优化</strong>。项目里遇到看不懂的接口，就写最小例子跑一遍，跑通了再谈设计。</p>
-        <p>技术上偏系统方向：在 <strong>OpenHarmony</strong> 上写过终端侧的 C 与 App 侧的 ArkTS，自己定过 TCP 帧协议，帧里有帧头、长度、CRC16、分片和 ACK 重发。也用 STM32 配合视觉模块做过测量装置，把误差压到毫米和毫安级。后端侧的 MySQL 建模、接口联调、Python 数据处理都有项目经历。</p>
-        <p>课外的另一半是学生工作：班长、辅导员助理、院团委外联部部长、党建中心监督考核部部长。这些事练出来的是<strong>把多方时间和诉求对齐，然后按时交付</strong>的能力。</p>
-      </div>
-      <div class="facts">
-        <div><span>院校</span>上海建桥学院 · 计算机科学与技术</div>
-        <div><span>学业</span>学年 GPA 3.80 / 4.0，专业前 5%</div>
-        <div><span>证书</span>CET-4，全国计算机等级考试二级（C 语言）</div>
-        <div><span>方向</span>端侧开发，后端基础，前端工程</div>
-        <div><span>状态</span>在上海，可即时到岗实习</div>
-      </div>
-    </div>
-    <div class="next">
-      <article><h3>把毕设做完、做扎实</h3><p>智能拼豆引导系统收尾：终端侧协议联调稳定、App 侧图纸生成可用，然后写好论文、过答辩。</p></article>
-      <article><h3>找到对口的技术实习</h3><p>方向优先后端、端侧、嵌入式软件。要能真正写进业务代码的岗位，而不是做样子的实习。</p></article>
-      <article><h3>补上两块短板</h3><p>英语过 CET-6。把 React 与 Spring 从看懂推进到能写，配套一个小项目落下来。</p></article>
-    </div>
-    <div class="skills" style="margin-top:48px">
-      <div class="skill"><b>端侧<span>写过项目</span></b><div class="pills"><i>C</i><i>OpenHarmony</i><i>ArkTS / ArkUI</i><i>外设驱动与联调</i><i>STM32</i></div></div>
-      <div class="skill"><b>后端<span>写过项目</span></b><div class="pills"><i>Java</i><i>Python</i><i>MySQL 三表建模</i><i>TCP / HTTP</i><i class="soft">Spring / MyBatis · 学习中</i></div></div>
-      <div class="skill"><b>前端<span>写过项目</span></b><div class="pills"><i>TypeScript</i><i>Vite</i><i>HTML / CSS</i><i>微信小程序</i><i class="soft">React · 学习中</i></div></div>
-      <div class="skill"><b>工具<span>日常在用</span></b><div class="pills"><i>Git</i><i>Docker 基础使用</i><i>Qt / PyQt</i><i>AI 辅助编码</i></div></div>
-    </div>
-    <p class="note">这里只写真正写过项目的东西。标「学习中」的是能看懂代码，但还没有完整项目落地的部分。</p>
-  </section>
-
   <section class="block" id="contact">
     <div class="contact">
       <div>
@@ -329,17 +322,42 @@ button,summary{font-family:inherit;color:inherit}
 </script>
 <script>
 (function(){
-  var names=['秋','夏','冬','春'];
+  var slides=[
+    {name:'秋',file:'seasons/autumn.jpg'},
+    {name:'夏',file:'seasons/summer.jpg'},
+    {name:'冬',file:'seasons/winter.jpg'},
+    {name:'春',file:'seasons/spring.jpg'}
+  ];
+  var scrim='linear-gradient(90deg,rgba(16,17,14,.72),rgba(16,17,14,.12) 58%,rgba(16,17,14,.36))';
+  var layers=document.querySelectorAll('.sky');
   var dots=document.querySelectorAll('#dots b');
   var label=document.getElementById('season');
-  var i=0;
+  var ready=[];
+  var current=-1;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function tick(){
-    for(var k=0;k<dots.length;k++) dots[k].classList.toggle('on',k===i);
-    label.textContent=names[i];
-    i=(i+1)%4;
+  function show(i){
+    current=i;
+    layers[i].style.backgroundImage=scrim+',url("'+slides[i].file+'")';
+    for(var k=0;k<layers.length;k++) layers[k].classList.toggle('on',k===i);
+    for(var d=0;d<dots.length;d++) dots[d].classList.toggle('on',d===i);
+    label.textContent=slides[i].name;
   }
-  if(!reduced) setInterval(tick,4000);
+  function preload(i){
+    var img=new Image();
+    img.onload=function(){
+      ready[i]=true;
+      if(current<0) show(i);
+    };
+    img.src=slides[i].file;
+  }
+  for(var s=0;s<slides.length;s++) preload(s);
+  function advance(){
+    if(current<0) return;
+    var next=(current+1)%slides.length;
+    if(!ready[next]) return;
+    show(next);
+  }
+  if(!reduced) setInterval(advance,6000);
   var links=document.querySelectorAll('.nav-links a');
   var sections=[].slice.call(document.querySelectorAll('main section[id]'));
   if('IntersectionObserver' in window){
