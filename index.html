@@ -55,8 +55,8 @@ button,summary{font-family:inherit;color:inherit}
 .nav.scrolled .nav-cta{border-color:rgba(26,25,22,.35);color:#1a1916}
 .nav.scrolled .nav-cta:hover{background:#1a1916;color:#f6f3ea}
 .logo{letter-spacing:.18em;font-size:13px;font-weight:500}
-.nav-links{display:flex;gap:28px}
-.nav-links a{font-size:13px;letter-spacing:.12em;color:rgba(246,243,234,.78)}
+.nav-links{display:flex;gap:8px}
+.nav-links a{font-size:13px;letter-spacing:.12em;color:rgba(246,243,234,.78);display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
 .nav-links a:hover,.nav-links a.active{color:#f6f3ea}
 .nav-cta{
   min-height:44px;display:inline-flex;align-items:center;padding:0 16px;
@@ -125,6 +125,9 @@ button,summary{font-family:inherit;color:inherit}
 .mail{display:inline-block;margin-top:20px;font-size:clamp(20px,2.4vw,32px);border-bottom:1px solid #1a1916;padding-bottom:4px;overflow-wrap:anywhere}
 .mail:hover{color:#3d4a12}
 .reach{display:flex;flex-direction:column;gap:8px;margin-top:16px;font-size:16px}
+.reach a,.copy{display:inline-flex;align-items:center;min-height:44px;width:fit-content;max-width:100%}
+.copy{background:none;border:0;padding:0;font-size:16px;cursor:pointer;text-align:left}
+.copy.done{color:#3d4a12}
 .side div{padding:8px 0}
 .side span{display:block;font-size:12px;letter-spacing:.14em;color:var(--muted)}
 .foot{padding:28px var(--edge) 40px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:12px}
@@ -134,7 +137,9 @@ button,summary{font-family:inherit;color:inherit}
   .skills{grid-template-columns:1fr 1fr}
 }
 @media(max-width:860px){
-  .nav-links{display:none}
+  .nav-cta{display:none}
+  .nav-links{gap:0}
+  .nav-links a{padding:0 8px;letter-spacing:.08em}
   .about-grid,.contact,.work summary{grid-template-columns:1fr}
   .skills{grid-template-columns:1fr 1fr}
   .panel{padding-left:0}
@@ -288,7 +293,7 @@ button,summary{font-family:inherit;color:inherit}
         <a class="mail reveal" href="mailto:19170280415@163.com">19170280415@163.com</a>
         <div class="reach reveal">
           <a href="tel:19355947571">手机 19355947571</a>
-          <span>微信 I2763583218</span>
+          <button type="button" class="copy" data-copy="I2763583218">微信 I2763583218</button>
           <a href="https://wpa.qq.com/msgrd?v=3&uin=2763583218&site=qq&menu=yes" target="_blank" rel="noopener noreferrer">QQ 2763583218</a>
         </div>
         <div class="actions reveal">
@@ -359,6 +364,41 @@ button,summary{font-family:inherit;color:inherit}
   function paintNav(){nav.classList.toggle('scrolled',window.scrollY>window.innerHeight*0.72);}
   paintNav();
   window.addEventListener('scroll',paintNav,{passive:true});
+  [].slice.call(document.querySelectorAll('.nav-links a')).forEach(function(a){
+    a.addEventListener('click',function(e){
+      var el=document.getElementById(a.getAttribute('href').slice(1));
+      if(!el) return;
+      e.preventDefault();
+      el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+      history.pushState(null,'',a.getAttribute('href'));
+    });
+  });
+  function copyText(text){
+    if(navigator.clipboard&&window.isSecureContext){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve,reject){
+      var ta=document.createElement('textarea');
+      ta.value=text;
+      ta.setAttribute('readonly','');
+      ta.style.position='fixed';
+      ta.style.left='-999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try{document.execCommand('copy')?resolve():reject();}
+      catch(err){reject(err);}
+      ta.remove();
+    });
+  }
+  [].slice.call(document.querySelectorAll('.copy')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=btn.getAttribute('data-copy');
+      copyText(text).then(function(){
+        btn.classList.add('done');
+        btn.textContent='微信已复制 '+text;
+      });
+    });
+  });
 
   if(!window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
