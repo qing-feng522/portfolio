@@ -45,6 +45,15 @@ button,summary{font-family:inherit;color:inherit}
   display:flex;align-items:center;justify-content:space-between;
   color:#f6f3ea;
 }
+.nav.scrolled{
+  background:#f3efe6;
+  color:#1a1916;
+  backdrop-filter:blur(12px);
+}
+.nav.scrolled .nav-links a{color:rgba(26,25,22,.62)}
+.nav.scrolled .nav-links a:hover,.nav.scrolled .nav-links a.active{color:#1a1916}
+.nav.scrolled .nav-cta{border-color:rgba(26,25,22,.35);color:#1a1916}
+.nav.scrolled .nav-cta:hover{background:#1a1916;color:#f6f3ea}
 .logo{letter-spacing:.18em;font-size:13px;font-weight:500}
 .nav-links{display:flex;gap:28px}
 .nav-links a{font-size:13px;letter-spacing:.12em;color:rgba(246,243,234,.78)}
@@ -65,7 +74,9 @@ button,summary{font-family:inherit;color:inherit}
 .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,6.4vw,88px);line-height:1.08;letter-spacing:.02em;max-width:11em;overflow-wrap:anywhere}
 .hero h1 em{font-style:normal;color:var(--lime)}
 .fact{margin-top:18px;font-size:16px;color:#f6f3ea}
-.lead{margin-top:12px;max-width:38em;color:rgba(246,243,234,.84);font-size:16px}
+.lead{margin-top:12px;max-width:38em;font-size:16px}
+.hero .lead{color:rgba(246,243,234,.84)}
+.sheet .lead{color:#3c3933}
 .actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-size:15px;will-change:transform}
 .btn-lime{background:var(--lime);color:#171910;font-weight:500}
@@ -82,7 +93,7 @@ button,summary{font-family:inherit;color:inherit}
 .dots b{width:6px;height:6px;border-radius:50%;background:rgba(246,243,234,.35);display:block}
 .dots b.on{background:var(--lime)}
 
-.sheet{padding-top:88px;padding-bottom:88px}
+.sheet{padding-top:88px;padding-bottom:88px;scroll-margin-top:84px}
 .sheet h2{font-family:var(--serif);font-size:clamp(32px,4vw,56px);font-weight:600;line-height:1.2;letter-spacing:.02em;overflow-wrap:anywhere}
 .about-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:56px;margin-top:32px;align-items:start}
 .about-grid p{color:#3c3933;margin-bottom:14px;font-size:16px}
@@ -119,9 +130,12 @@ button,summary{font-family:inherit;color:inherit}
 .foot{padding:28px var(--edge) 40px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:12px}
 .foot a:hover{color:var(--ink)}
 
+@media(max-width:1100px){
+  .skills{grid-template-columns:1fr 1fr}
+}
 @media(max-width:860px){
   .nav-links{display:none}
-  .about-grid,.skills,.contact,.work summary{grid-template-columns:1fr}
+  .about-grid,.contact,.work summary{grid-template-columns:1fr}
   .skills{grid-template-columns:1fr 1fr}
   .panel{padding-left:0}
   .meta{text-align:left}
@@ -341,6 +355,10 @@ button,summary{font-family:inherit;color:inherit}
     show(next);
   }
   if(!reduced) setInterval(advance,7000);
+  var nav=document.querySelector('.nav');
+  function paintNav(){nav.classList.toggle('scrolled',window.scrollY>window.innerHeight*0.72);}
+  paintNav();
+  window.addEventListener('scroll',paintNav,{passive:true});
 
   if(!window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
