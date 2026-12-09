@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qingfeng-522.site/sitemap.xml
