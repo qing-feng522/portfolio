@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吕浩 · 个人作品集</title>
+<meta name="description" content="吕浩，上海建桥学院计算机科学与技术 2027 届。端侧协议、后端接口与前端界面，做能跑起来的系统。">
+<meta name="theme-color" content="#6F8C9F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236F8C9F'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23ffffff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#1b2226;
+  --ink-soft:#465155;
+  --muted:#7d878b;
+  --line:#e3e6e6;
+  --bg:#fbfbf9;
+  --paper:#ffffff;
+  --accent:#6F8C9F;
+  --accent-deep:#4d6a7d;
+  --accent-wash:#eef2f4;
+  --serif:"Noto Serif SC",Songti SC,STSong,SimSun,Georgia,serif;
+  --sans:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--ink-soft);
+  font-family:var(--sans);
+  font-size:15.5px;
+  font-weight:300;
+  line-height:1.85;
+  letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+::selection{background:#d8e2e8;color:var(--ink)}
+
+/* ===== 顶部导航 ===== */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,251,249,.86);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1000px;margin:0 auto;padding:0 28px;
+  height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);color:var(--ink)}
+.brand-name{font-size:17px;font-weight:700;letter-spacing:.02em}
+.brand-sep{color:var(--accent);font-size:13px}
+.brand-sub{font-family:var(--sans);font-size:10px;letter-spacing:.22em;color:var(--muted);font-weight:400}
+.nav-links{display:flex;align-items:center;gap:26px;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  font-size:13px;color:var(--muted);font-weight:400;letter-spacing:.06em;
+  white-space:nowrap;padding:4px 0;position:relative;transition:color .25s ease;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s ease;
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--accent-deep)}
+.nav-links a.active::after{transform:scaleX(1)}
+
+/* ===== 页头 ===== */
+.hero{max-width:1000px;margin:0 auto;padding:88px 28px 78px}
+.eyebrow{
+  display:inline-block;font-size:11px;letter-spacing:.2em;color:var(--accent);
+  font-weight:500;text-transform:uppercase;margin-bottom:22px;
+  padding:5px 12px;border:1px solid #d5e0e5;border-radius:100px;background:var(--accent-wash);
+}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(52px,10vw,86px);line-height:1.02;
+  font-weight:700;color:var(--ink);letter-spacing:-.02em;
+}
+.hero .role{
+  font-family:var(--serif);font-size:clamp(17px,2.6vw,21px);color:var(--accent-deep);
+  margin-top:16px;letter-spacing:.06em;font-weight:600;
+}
+.hero .claim{
+  font-size:clamp(16px,2.4vw,19px);color:var(--ink);max-width:30em;
+  margin-top:26px;line-height:1.75;font-weight:400;
+}
+.hero .sub{color:var(--muted);max-width:32em;margin-top:12px;font-size:14.5px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:44px;padding:0 26px;border-radius:100px;font-size:13.5px;font-weight:500;
+  letter-spacing:.08em;transition:all .25s ease;border:1px solid transparent;
+}
+.btn-solid{background:var(--accent);color:#fff}
+.btn-solid:hover{background:var(--accent-deep);transform:translateY(-1px)}
+.btn-ghost{border-color:#d3dcdd;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent-deep);background:#fff}
+
+/* 目录 */
+.toc{margin-top:56px;padding-top:26px;border-top:1px solid var(--line)}
+.toc-label{font-size:10px;letter-spacing:.26em;color:var(--muted);margin-bottom:14px;font-weight:500}
+.toc-list{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.toc-list a{
+  font-size:13.5px;color:var(--ink-soft);transition:color .2s ease;display:inline-flex;align-items:baseline;gap:7px;
+}
+.toc-list a:hover{color:var(--accent-deep)}
+.toc-num{font-family:var(--serif);font-size:11px;color:var(--accent);letter-spacing:.06em}
+.toc-arrow{color:#c9d2d5;font-size:12px}
+
+/* ===== 区块 ===== */
+.sec{max-width:1000px;margin:0 auto;padding:76px 28px;border-top:1px solid var(--line);scroll-margin-top:74px}
+.sec-head{display:flex;align-items:flex-start;gap:22px;margin-bottom:38px}
+.sec-no{
+  font-family:var(--serif);font-size:15px;color:var(--accent);font-weight:600;
+  letter-spacing:.1em;padding-top:9px;min-width:26px;
+}
+.sec-title h2{
+  font-family:var(--serif);font-size:clamp(24px,4vw,31px);color:var(--ink);
+  font-weight:700;letter-spacing:.01em;line-height:1.3;
+}
+.sec-en{display:block;font-size:10px;letter-spacing:.26em;color:var(--muted);margin-top:7px;font-weight:500}
+
+/* 概览：目标 */
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.goal{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:24px 22px;transition:border-color .25s ease,transform .25s ease}
+.goal:hover{border-color:#cbd8de;transform:translateY(-2px)}
+.goal-idx{font-family:var(--serif);font-size:12px;color:var(--accent);letter-spacing:.1em;display:block;margin-bottom:12px}
+.goal h3{font-family:var(--serif);font-size:16px;color:var(--ink);font-weight:600;margin-bottom:8px;line-height:1.5}
+.goal p{font-size:13.5px;color:var(--muted);line-height:1.75}
+
+/* 关于 */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+.about-text p{margin-bottom:16px;font-size:15px;color:var(--ink-soft);line-height:1.95}
+.about-text p:last-child{margin-bottom:0}
+.about-text strong{color:var(--ink);font-weight:500}
+.about-facts{border-left:2px solid var(--accent);padding-left:20px}
+.fact{padding:11px 0;border-bottom:1px dashed #e4e8e8}
+.fact:last-child{border-bottom:none}
+.fact-k{font-size:10px;letter-spacing:.18em;color:var(--muted);display:block;margin-bottom:3px;font-weight:500}
+.fact-v{font-size:14px;color:var(--ink);font-weight:400}
+
+/* 数据条 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;margin-top:36px;overflow:hidden}
+.stat{background:var(--paper);padding:22px 18px;text-align:center}
+.stat-n{display:block;font-family:var(--serif);font-size:27px;color:var(--accent-deep);font-weight:700;line-height:1.2}
+.stat-l{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.08em;margin-top:6px}
+
+/* 项目 */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.proj{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:26px 24px;display:flex;flex-direction:column;transition:border-color .25s ease,box-shadow .25s ease}
+.proj:hover{border-color:#cbd8de;box-shadow:0 8px 28px -20px rgba(27,34,38,.4)}
+.proj.featured{grid-column:1/-1}
+.proj-more{background:transparent;border-style:dashed}
+.proj-more .proj-desc{color:var(--muted)}
+.proj-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:13px}
+.proj-idx{font-family:var(--serif);font-size:12px;color:var(--accent);letter-spacing:.12em;font-weight:600}
+.proj-meta{font-size:10.5px;letter-spacing:.1em;color:var(--muted);font-weight:500;text-align:right}
+.proj h3{font-family:var(--serif);font-size:18.5px;color:var(--ink);font-weight:700;line-height:1.45;margin-bottom:10px}
+.proj-desc{font-size:14px;color:var(--ink-soft);line-height:1.85;margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px}
+.tags li{
+  font-size:11px;letter-spacing:.05em;color:var(--accent-deep);background:var(--accent-wash);
+  border:1px solid #dde7eb;border-radius:3px;padding:3px 9px;font-weight:400;
+}
+.proj details{margin-top:16px;border-top:1px dashed #e6eaea;padding-top:13px}
+.proj summary{
+  cursor:pointer;font-size:12.5px;color:var(--accent-deep);letter-spacing:.06em;
+  list-style:none;display:flex;align-items:center;gap:7px;font-weight:500;transition:color .2s ease;
+}
+.proj summary::-webkit-details-marker{display:none}
+.proj summary::before{content:"+";font-family:var(--serif);font-size:14px;color:var(--accent);width:11px;display:inline-block}
+.proj details[open] summary::before{content:"–"}
+.proj summary:hover{color:var(--accent)}
+.proj-detail{margin-top:13px}
+.proj-detail li{
+  font-size:13px;color:var(--muted);line-height:1.8;padding-left:14px;position:relative;margin-bottom:6px;
+}
+.proj-detail li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:1px;background:#c3ced2}
+.proj-detail li:last-child{margin-bottom:0}
+.proj-detail strong{color:var(--ink-soft);font-weight:500}
+
+/* 技能 */
+.skill-row{display:grid;grid-template-columns:118px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.skill-row:first-child{border-top:1px solid var(--line)}
+.skill-k{font-family:var(--serif);font-size:14.5px;color:var(--ink);font-weight:600;padding-top:3px}
+.skill-k span{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;color:var(--muted);font-weight:400;margin-top:4px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{
+  font-size:12.5px;color:var(--ink-soft);border:1px solid #dfe5e6;border-radius:100px;
+  padding:5px 14px;background:var(--paper);letter-spacing:.03em;transition:all .2s ease;
+}
+.pills span b{font-weight:500;color:var(--ink)}
+.pills span.soft{color:var(--muted);border-style:dashed;background:transparent}
+.pills span.soft b{color:var(--muted);font-weight:400}
+.skill-note{margin-top:24px;font-size:12.5px;color:var(--muted);line-height:1.85;padding-left:142px}
+
+/* 联系 */
+.contact{text-align:center;padding:80px 28px 92px;scroll-margin-top:74px;border-top:1px solid var(--line);max-width:1000px;margin:0 auto}
+.contact .sec-en{margin-bottom:16px}
+.contact h2{font-family:var(--serif);font-size:clamp(26px,5vw,38px);color:var(--ink);font-weight:700;line-height:1.35}
+.contact p{max-width:26em;margin:18px auto 0;color:var(--muted);font-size:14.5px}
+.mail{
+  display:inline-block;margin-top:28px;font-family:var(--serif);font-size:clamp(17px,3.4vw,24px);
+  color:var(--accent-deep);border-bottom:1px solid #cfdce2;padding-bottom:6px;transition:all .25s ease;
+}
+.mail:hover{color:var(--accent);border-color:var(--accent)}
+.contact-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:34px}
+.contact-meta span{font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+.contact-meta span b{color:var(--ink-soft);font-weight:500}
+
+/* 页脚 */
+.foot{max-width:1000px;margin:0 auto;padding:26px 28px 44px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.foot span{font-size:11.5px;color:#9aa4a8;letter-spacing:.08em}
+
+/* 动效 */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* 响应式 */
+@media (max-width:860px){
+  .about-grid{grid-template-columns:1fr;gap:30px}
+  .about-facts{border-left-width:2px;padding-left:16px}
+  .goals{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .skill-row{grid-template-columns:1fr;gap:10px}
+  .skill-note{padding-left:0}
+  .sec{padding:56px 22px}
+  .hero{padding:60px 22px 56px}
+  .nav-inner{padding:0 22px}
+  .contact{padding:60px 22px 70px}
+  .foot{padding:22px 22px 36px}
+  .nav-links{gap:18px}
+  .nav-links a{font-size:12.5px}
+}
+@media (max-width:520px){
+  body{font-size:15px}
+  .brand-sub{display:none}
+  .toc-arrow{display:none}
+  .toc-list{gap:9px 16px}
+  .nav-links{gap:15px}
+  .sec-head{gap:14px;margin-bottom:28px}
+  .proj{padding:22px 19px}
+  .stat{padding:18px 12px}
+  .stat-n{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-name">吕浩</span>
+      <span class="brand-sep">·</span>
+      <span class="brand-sub">PORTFOLIO</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#overview"><span>概览</span></a>
+      <a href="#about"><span>关于</span></a>
+      <a href="#projects"><span>项目</span></a>
+      <a href="#skills"><span>技能</span></a>
+      <a href="#contact"><span>联系</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== 页头 ===== -->
+  <section class="hero">
+    <p class="eyebrow">2027 届 · 计算机科学与技术 · 上海</p>
+    <h1>吕浩</h1>
+    <p class="role">学生 · 开发者</p>
+    <p class="claim">从端侧协议写到界面，做能跑起来的系统。</p>
+    <p class="sub">上海建桥学院计算机科学与技术专业。做过 OpenHarmony 终端与控制端、测量过误差到毫米和毫安的装置、也给小程序建过三张表——比起讲概念，我更愿意把东西做成能演示的样子。</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#projects"><span>查看项目</span></a>
+      <a class="btn btn-ghost" href="#contact"><span>联系我</span></a>
+    </div>
+
+    <div class="toc">
+      <p class="toc-label">目录 · CONTENTS</p>
+      <nav class="toc-list" aria-label="目录">
+        <a href="#overview"><span class="toc-num">00</span><span>概览</span></a>
+        <span class="toc-arrow">›</span>
+        <a href="#about"><span class="toc-num">01</span><span>关于</span></a>
+        <span class="toc-arrow">›</span>
+        <a href="#projects"><span class="toc-num">02</span><span>项目</span></a>
+        <span class="toc-arrow">›</span>
+        <a href="#skills"><span class="toc-num">03</span><span>技能</span></a>
+        <span class="toc-arrow">›</span>
+        <a href="#contact"><span class="toc-num">04</span><span>联系</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ===== 00 概览 ===== -->
+  <section class="sec" id="overview">
+    <div class="sec-head reveal">
+      <span class="sec-no">00</span>
+      <div class="sec-title">
+        <h2>概览</h2>
+        <span class="sec-en">OVERVIEW · 当前目标</span>
+      </div>
+    </div>
+    <div class="goals">
+      <div class="goal reveal">
+        <span class="goal-idx">01</span>
+        <h3>把毕设做完、做扎实</h3>
+        <p>智能拼豆引导系统收尾：终端侧协议联调稳定、App 侧图纸生成可用，然后写好论文、过答辩。</p>
+      </div>
+      <div class="goal reveal">
+        <span class="goal-idx">02</span>
+        <h3>找到对口的技术实习</h3>
+        <p>方向优先后端 / 端侧 / 嵌入式软件。要能真正写进业务代码的岗位，而不是做样子的实习。</p>
+      </div>
+      <div class="goal reveal">
+        <span class="goal-idx">03</span>
+        <h3>补上两块短板</h3>
+        <p>英语过 CET-6；把 React 与 Spring 从「看懂」推进到「能写」，配套一个小项目落下来。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 01 关于 ===== -->
+  <section class="sec" id="about">
+    <div class="sec-head reveal">
+      <span class="sec-no">01</span>
+      <div class="sec-title">
+        <h2>关于我</h2>
+        <span class="sec-en">ABOUT · 简介</span>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>我是上海建桥学院计算机科学与技术专业的本科生，2027 届。习惯是<strong>先把东西跑起来，再回头优化</strong>——项目里遇到看不懂的接口，就写最小例子跑一遍，跑通了再谈设计。</p>
+        <p>技术上偏系统方向：在 <strong>OpenHarmony</strong> 上写过终端侧的 C 与 App 侧的 ArkTS，自己定过 TCP 帧协议（帧头、长度、CRC16、分片、ACK 重发）；也用 STM32 配合视觉模块做过测量装置，把误差压到毫米和毫安级；后端侧的 MySQL 建模、接口联调、Python 数据处理都有项目经历。</p>
+        <p>课外的另一半是学生工作：班长、辅导员助理、院团委外联部部长、党建中心监督考核部部长。这些事练出来的是<strong>把多方时间和诉求对齐、然后按时交付</strong>的能力。</p>
+      </div>
+      <div class="about-facts reveal">
+        <div class="fact"><span class="fact-k">院校</span><span class="fact-v">上海建桥学院 · 计算机科学与技术</span></div>
+        <div class="fact"><span class="fact-k">届别</span><span class="fact-v">2027 届本科在读（2023.09 – 2027.06）</span></div>
+        <div class="fact"><span class="fact-k">学业</span><span class="fact-v">学年 GPA 3.80 / 4.0，专业前 5%</span></div>
+        <div class="fact"><span class="fact-k">证书</span><span class="fact-v">CET-4 · 全国计算机等级考试二级（C 语言）</span></div>
+        <div class="fact"><span class="fact-k">方向</span><span class="fact-v">端侧开发 · 后端基础 · 前端工程</span></div>
+        <div class="fact"><span class="fact-k">状态</span><span class="fact-v">在上海，可即时到岗实习</span></div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><span class="stat-n">6</span><span class="stat-l">完整项目</span></div>
+      <div class="stat"><span class="stat-n">2</span><span class="stat-l">学科竞赛</span></div>
+      <div class="stat"><span class="stat-n">4</span><span class="stat-l">学生职务</span></div>
+      <div class="stat"><span class="stat-n">500<small>h</small></span><span class="stat-l">志愿服务</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 02 项目 ===== -->
+  <section class="sec" id="projects">
+    <div class="sec-head reveal">
+      <span class="sec-no">02</span>
+      <div class="sec-title">
+        <h2>项目</h2>
+        <span class="sec-en">PROJECTS · 精选</span>
+      </div>
+    </div>
+
+    <div class="proj-grid">
+
+      <article class="proj featured reveal">
+        <div class="proj-top">
+          <span class="proj-idx">01</span>
+          <span class="proj-meta">毕业设计 · 独立完成 · 2026</span>
+        </div>
+        <h3>智能拼豆引导系统</h3>
+        <p class="proj-desc">面向拼豆手工的导引方案：终端侧用 LCD 逐格点亮引导摆放，App 侧从相册选图、量化成图纸并下发到设备。两端之间的通信协议由我设计实现，单张图纸最大 6084 格。</p>
+        <ul class="tags">
+          <li>OpenHarmony</li><li>C</li><li>ArkTS / ArkUI</li><li>TCP 自定义协议</li><li>CIELAB ΔE00</li>
+        </ul>
+        <details>
+          <summary>技术细节</summary>
+          <ul class="proj-detail">
+            <li><strong>协议设计</strong>：帧头 / 类型 / 长度 / 载荷 / CRC16 五段结构，支持分片发送、ACK 应答与超时重发，解决长图纸一次下发丢包的问题。</li>
+            <li><strong>图纸量化</strong>：网格 8×8 至 78×78、色数 16 / 32 / 48 可选，用 CIELAB ΔE00 在 MARD 221 色卡中取最近色，避免 RGB 直接距离带来的偏色。</li>
+            <li><strong>端侧引导</strong>：RK2206 跑 OpenHarmony LiteOS，按行解析图纸并驱动 LCD 逐格点亮，配合按键做单步与整幅切换。</li>
+            <li><strong>App 侧</strong>：ArkTS / ArkUI 实现相册选图、图纸预览、用料统计，Preferences 持久化工程进度，图纸以 JSON 下发。</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <span class="proj-idx">02</span>
+          <span class="proj-meta">竞赛 · 第一完成人 · 2026</span>
+        </div>
+        <h3>智慧大棚环境监控</h3>
+        <p class="proj-desc">OpenHarmony 设备侧采集温湿度与光照，驱动补光、通风等执行机构，数据经 MQTT 上报华为云 IoTDA，实现远程查看与控制。</p>
+        <ul class="tags">
+          <li>OpenHarmony</li><li>C</li><li>MQTT</li><li>华为云 IoTDA</li>
+        </ul>
+        <details>
+          <summary>技术细节</summary>
+          <ul class="proj-detail">
+            <li>基于 SMART-R 开发板，C 语言完成传感器读取、阈值判断与执行机构控制。</li>
+            <li>MQTT 接入华为云 IoTDA，做属性上报与命令下发两向链路。</li>
+            <li>第九届全国大学生嵌入式芯片与系统设计竞赛东部赛区三等奖，第一完成人。</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <span class="proj-idx">03</span>
+          <span class="proj-meta">竞赛 · 硬件与算法 · 2025</span>
+        </div>
+        <h3>单目视觉目标测量装置</h3>
+        <p class="proj-desc">STM32 主控配合 K230 视觉模块，对目标做距离与尺寸测量、形状识别，结果显示在串口屏上，同时用采样电阻做电流监测。</p>
+        <ul class="tags">
+          <li>STM32F103</li><li>K230 机器视觉</li><li>串口通信</li><li>ADC 采样</li>
+        </ul>
+        <details>
+          <summary>技术细节</summary>
+          <ul class="proj-detail">
+            <li><strong>测量链路</strong>：GC1093 摄像头（焦距 3.6mm），二值化区间 60–160，经 LAB Blob 提取目标，输出 640×480 / 15fps。</li>
+            <li><strong>精度</strong>：尺寸误差 0.42%–2.8%，距离误差 ≤2.5cm，形状识别准确率 87%–98%，端到端响应 ≤0.5s。</li>
+            <li><strong>电流监测</strong>：12 位 ADC + 0.05Ω 采样电阻 + INA199A3 放大，分辨率 0.33mA，误差 ≤2.5%。</li>
+            <li>2025 年 TI 杯全国大学生电子设计竞赛上海赛区参与奖。</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <span class="proj-idx">04</span>
+          <span class="proj-meta">课程项目 · 独立完成 · 2025</span>
+        </div>
+        <h3>会议室预约小程序</h3>
+        <p class="proj-desc">微信小程序端做预约交互，后端以 MySQL 三张表支撑，重点处理同一会议室的时间区间冲突校验与预约状态流转。</p>
+        <ul class="tags">
+          <li>微信小程序</li><li>MySQL</li><li>表结构设计</li><li>接口联调</li>
+        </ul>
+        <details>
+          <summary>技术细节</summary>
+          <ul class="proj-detail">
+            <li>会议室 / 用户 / 预约三表建模，用外键约束保证数据一致性。</li>
+            <li>冲突判断按「开始时间 &lt; 已有结束时间 且 结束时间 &gt; 已有开始时间」的区间重叠逻辑实现。</li>
+            <li>小程序侧处理登录态、列表分页与预约状态（待开始 / 进行中 / 已结束）展示。</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <span class="proj-idx">05</span>
+          <span class="proj-meta">个人项目 · 独立完成 · 2025</span>
+        </div>
+        <h3>斗罗人生模拟器</h3>
+        <p class="proj-desc">纯前端文字养成游戏，用 TypeScript + Vite 搭工程，代码按 game / story / world / ui 四层拆分，构建产物是单文件 HTML，可直接分享试玩。</p>
+        <ul class="tags">
+          <li>TypeScript</li><li>Vite</li><li>ESLint 零警告</li><li>Vitest</li>
+        </ul>
+        <details>
+          <summary>技术细节</summary>
+          <ul class="proj-detail">
+            <li>四层分离：状态与规则（game）、剧情文本（story）、世界设定（world）、渲染（ui），改剧情不动逻辑。</li>
+            <li>ESLint 保持零警告，Prettier 统一格式，Vitest 覆盖核心状态流转。</li>
+            <li>构建打包为单文件 HTML，无后端、无依赖，打开即玩。</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <span class="proj-idx">06</span>
+          <span class="proj-meta">课程实践 · 2026</span>
+        </div>
+        <h3>Python 深度学习课程实践</h3>
+        <p class="proj-desc">用 PyTorch 完成两个任务：简化版 YOLOv8 车辆检测（VOC2007 六类）与 CIFAR-10 图像分类，另有数据结构类算法题的 Python 实现。</p>
+        <ul class="tags">
+          <li>Python</li><li>PyTorch</li><li>CNN</li><li>YOLOv8</li>
+        </ul>
+        <details>
+          <summary>技术细节</summary>
+          <ul class="proj-detail">
+            <li>VOC2007 六类数据集预处理、锚框配置与训练流程复现。</li>
+            <li>CIFAR-10 上对比不同卷积层数与学习率下的收敛表现。</li>
+            <li>迷宫求解等算法题用 Python 重写，练习复杂度与工程写法。</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="proj proj-more reveal">
+        <div class="proj-top">
+          <span class="proj-idx">07</span>
+          <span class="proj-meta">课程与团队 · 2024–2025</span>
+        </div>
+        <h3>其他实践</h3>
+        <p class="proj-desc">STM32F4 + FreeRTOS 课程设计；智慧病房的开源鸿蒙方案与文档整理（团队项目）。</p>
+        <ul class="tags">
+          <li>FreeRTOS</li><li>STM32F4</li><li>OpenHarmony</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== 03 技能 ===== -->  <section class="sec" id="skills">
+    <div class="sec-head reveal">
+      <span class="sec-no">03</span>
+      <div class="sec-title">
+        <h2>技能</h2>
+        <span class="sec-en">SKILLS · 分组</span>
+      </div>
+    </div>
+
+    <div class="skill-row reveal">
+      <div class="skill-k">端侧<span>EMBEDDED</span></div>
+      <div class="pills">
+        <span><b>C</b> · 项目主力</span>
+        <span><b>OpenHarmony</b> · 终端侧开发</span>
+        <span><b>ArkTS / ArkUI</b> · App 侧开发</span>
+        <span><b>外设驱动与联调</b></span>
+        <span><b>STM32</b> · 课设与竞赛</span>
+      </div>
+    </div>
+
+    <div class="skill-row reveal">
+      <div class="skill-k">后端<span>BACKEND</span></div>
+      <div class="pills">
+        <span><b>Java</b> · 课程与练习</span>
+        <span><b>Python</b> · 数据处理与模型训练</span>
+        <span><b>MySQL</b> · 三表建模</span>
+        <span><b>TCP / HTTP</b> · 协议实现与接口对接</span>
+        <span class="soft"><b>Spring / MyBatis</b> · 学习中</span>
+      </div>
+    </div>
+
+    <div class="skill-row reveal">
+      <div class="skill-k">前端<span>FRONTEND</span></div>
+      <div class="pills">
+        <span><b>TypeScript</b></span>
+        <span><b>Vite</b> · 构建与打包</span>
+        <span><b>HTML / CSS</b></span>
+        <span><b>微信小程序</b></span>
+        <span class="soft"><b>React</b> · 学习中</span>
+      </div>
+    </div>
+
+    <div class="skill-row reveal">
+      <div class="skill-k">工具<span>TOOLS</span></div>
+      <div class="pills">
+        <span><b>Git</b></span>
+        <span><b>Docker</b> · 基础使用</span>
+        <span><b>Qt / PyQt</b> · 桌面小工具</span>
+        <span><b>AI 辅助编码</b> · 用于样板代码与排错</span>
+      </div>
+    </div>
+
+    <p class="skill-note reveal">这里只写真正写过项目的东西。标「学习中」的是能看懂代码、但还没有完整项目落地的部分——面试时如实说明，比含糊带过更省事。</p>
+  </section>
+
+  <!-- ===== 04 联系 ===== -->
+  <section class="contact" id="contact">
+    <span class="sec-no">04</span>
+    <span class="sec-en">CONTACT · 联系方式</span>
+    <h2>有合适的岗位，<br>欢迎直接发邮件</h2>
+    <p>实习、校招、项目合作都可以。我一般当天回，附上岗位描述我会先看一遍再回复。</p>
+    <a class="mail" href="mailto:19170280415@163.com">19170280415@163.com</a>
+    <div class="contact-meta">
+      <span>所在地 <b>上海</b></span>
+      <span>到岗 <b>可即时实习</b></span>
+      <span>届别 <b>2027 届本科</b></span>
+      <span>方向 <b>后端 / 端侧 / 嵌入式软件</b></span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>吕浩 · 个人作品集</span>
+  <span>最后更新 2026.12</span>
+</footer>
+
+<script>
+(function(){
+  var reveals = document.querySelectorAll('.reveal');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduced || !('IntersectionObserver' in window)) {
+    for (var i = 0; i < reveals.length; i++) reveals[i].classList.add('in');
+  } else {
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          ro.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    for (var j = 0; j < reveals.length; j++) ro.observe(reveals[j]);
+  }
+
+  var sections = document.querySelectorAll('section[id]');
+  var links = document.querySelectorAll('.nav-links a');
+
+  function setActive(id){
+    for (var k = 0; k < links.length; k++) {
+      links[k].classList.toggle('active', links[k].getAttribute('href') === '#' + id);
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function(entries){
+      var visible = entries.filter(function(e){ return e.isIntersecting; });
+      if (visible.length) {
+        visible.sort(function(a, b){ return b.intersectionRatio - a.intersectionRatio; });
+        setActive(visible[0].target.id);
+      }
+    }, { threshold: [0.25, 0.5], rootMargin: '-70px 0px -40% 0px' });
+    for (var m = 0; m < sections.length; m++) so.observe(sections[m]);
+  }
+})();
+</script>
+</body>
+</html>
