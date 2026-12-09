@@ -57,7 +57,8 @@ button,summary{font-family:inherit;color:inherit}
 .logo{letter-spacing:.18em;font-size:13px;font-weight:500}
 .nav-links{display:flex;gap:8px;position:relative;z-index:2}
 .nav-links a{font-size:13px;letter-spacing:.12em;color:rgba(246,243,234,.78);display:inline-flex;align-items:center;min-height:44px;padding:0 14px;position:relative;z-index:2}
-.nav-links a:hover,.nav-links a.active{color:#f6f3ea}
+.nav-links a:hover{color:#f6f3ea}
+.nav-links a.active,.nav.scrolled .nav-links a.active{background:#e7f56a;color:#171910;border-radius:999px}
 .nav-cta{
   min-height:44px;display:inline-flex;align-items:center;padding:0 16px;
   border:1px solid rgba(246,243,234,.4);border-radius:999px;font-size:13px;letter-spacing:.08em;
@@ -127,8 +128,8 @@ button,summary{font-family:inherit;color:inherit}
 .mail:hover{color:#3d4a12}
 .reach{display:flex;flex-direction:column;gap:8px;margin-top:16px;font-size:16px}
 .reach a,.copy{display:inline-flex;align-items:center;min-height:44px;width:fit-content;max-width:100%}
-.copy{background:none;border:0;padding:0;font-size:16px;cursor:pointer;text-align:left}
-.copy.done{color:#3d4a12}
+.copy{background:#e7e1d6;border:0;border-radius:999px;padding:0 16px;font-size:15px;cursor:pointer;text-align:left}
+.copy.done{background:#e7f56a;color:#171910}
 .side div{padding:8px 0}
 .side span{display:block;font-size:12px;letter-spacing:.14em;color:var(--muted)}
 .foot{padding:28px var(--edge) 40px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:12px}
@@ -291,11 +292,13 @@ button,summary{font-family:inherit;color:inherit}
       <div>
         <h2 class="reveal">约一次实习</h2>
         <p class="lead reveal">校招和项目合作也可以。附上岗位说明，我一般当天回。</p>
-        <a class="mail reveal" href="mailto:19170280415@163.com">19170280415@163.com</a>
-        <div class="reach reveal">
-          <a href="tel:19355947571">手机 19355947571</a>
-          <button type="button" class="copy" data-copy="I2763583218">微信 I2763583218</button>
-          <a href="https://wpa.qq.com/msgrd?v=3&uin=2763583218&site=qq&menu=yes" target="_blank" rel="noopener noreferrer">QQ 2763583218</a>
+        <a class="mail" href="mailto:19170280415@163.com">19170280415@163.com</a>
+        <div class="reach">
+          <a href="tel:19355947571">拨打 19355947571</a>
+          <button type="button" class="copy" data-copy="19170280415@163.com" data-label="邮箱">复制邮箱</button>
+          <button type="button" class="copy" data-copy="19355947571" data-label="手机">复制手机</button>
+          <button type="button" class="copy" data-copy="I2763583218" data-label="微信">复制微信 I2763583218</button>
+          <button type="button" class="copy" data-copy="2763583218" data-label="QQ">复制 QQ 2763583218</button>
         </div>
         <div class="actions reveal">
           <a class="btn btn-ink" href="https://github.com/qing-feng522" target="_blank" rel="noopener noreferrer">打开 GitHub</a>
@@ -371,6 +374,15 @@ button,summary{font-family:inherit;color:inherit}
       var el=document.getElementById(id);
       if(!el) return;
       e.preventDefault();
+      [].slice.call(document.querySelectorAll('.nav-links a')).forEach(function(link){
+        link.classList.toggle('active', link===a);
+      });
+      [].slice.call(el.querySelectorAll('.reveal')).forEach(function(node){
+        node.style.opacity='1';
+        node.style.visibility='visible';
+        node.style.transform='none';
+        node.style.pointerEvents='auto';
+      });
       var target=el.querySelector('h2')||el;
       var top=target.getBoundingClientRect().top+window.pageYOffset-88;
       var root=document.documentElement;
@@ -382,20 +394,23 @@ button,summary{font-family:inherit;color:inherit}
     });
   });
   function copyText(text){
-    if(navigator.clipboard&&window.isSecureContext){
-      return navigator.clipboard.writeText(text);
-    }
     return new Promise(function(resolve,reject){
       var ta=document.createElement('textarea');
       ta.value=text;
       ta.setAttribute('readonly','');
       ta.style.position='fixed';
-      ta.style.left='-999px';
+      ta.style.top='0';
+      ta.style.left='0';
+      ta.style.opacity='0';
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
-      try{document.execCommand('copy')?resolve():reject();}
-      catch(err){reject(err);}
+      var ok=false;
+      try{ok=document.execCommand('copy');}catch(err){ok=false;}
       ta.remove();
+      if(ok){resolve();return;}
+      if(navigator.clipboard){navigator.clipboard.writeText(text).then(resolve).catch(reject);return;}
+      reject();
     });
   }
   [].slice.call(document.querySelectorAll('.copy')).forEach(function(btn){
@@ -403,7 +418,10 @@ button,summary{font-family:inherit;color:inherit}
       var text=btn.getAttribute('data-copy');
       copyText(text).then(function(){
         btn.classList.add('done');
-        btn.textContent='微信已复制 '+text;
+        btn.textContent='已复制 '+btn.getAttribute('data-label');
+      }).catch(function(){
+        btn.classList.add('done');
+        btn.textContent='请长按复制 '+text;
       });
     });
   });
@@ -422,8 +440,8 @@ button,summary{font-family:inherit;color:inherit}
     tl.to('.enter',{autoAlpha:1,y:0,duration:.7,stagger:.08},.15);
     gsap.utils.toArray('.reveal').forEach(function(el){
       gsap.from(el,{
-        autoAlpha:0,y:24,duration:.7,ease:'power3.out',
-        scrollTrigger:{trigger:el,start:'top 86%',once:true}
+        y:18,duration:.6,ease:'power3.out',
+        scrollTrigger:{trigger:el,start:'top 92%',once:true}
       });
     });
   });
