@@ -293,11 +293,10 @@ button,summary{font-family:inherit;color:inherit}
         <p class="lead reveal">校招和项目合作也可以。附上岗位说明，我一般当天回。</p>
         <a class="mail" href="mailto:19170280415@163.com">19170280415@163.com</a>
         <div class="reach">
-          <a href="tel:19355947571">拨打 19355947571</a>
-          <button type="button" class="copy" data-copy="19170280415@163.com" data-label="邮箱">复制邮箱</button>
-          <button type="button" class="copy" data-copy="19355947571" data-label="手机">复制手机</button>
-          <button type="button" class="copy" data-copy="I2763583218" data-label="微信">复制微信 I2763583218</button>
-          <button type="button" class="copy" data-copy="2763583218" data-label="QQ">复制 QQ 2763583218</button>
+          <button type="button" class="copy" data-copy="19170280415@163.com">邮箱 19170280415@163.com</button>
+          <button type="button" class="copy" data-copy="19355947571">手机 19355947571</button>
+          <button type="button" class="copy" data-copy="I2763583218">微信 I2763583218</button>
+          <button type="button" class="copy" data-copy="2763583218">QQ 2763583218</button>
         </div>
         <div class="actions reveal">
           <a class="btn btn-ink" href="https://github.com/qing-feng522" target="_blank" rel="noopener noreferrer">打开 GitHub</a>
@@ -388,14 +387,16 @@ button,summary{font-family:inherit;color:inherit}
     });
   }
   [].slice.call(document.querySelectorAll('.copy')).forEach(function(btn){
+    var label=btn.textContent;
     btn.addEventListener('click',function(){
       var text=btn.getAttribute('data-copy');
       copyText(text).then(function(){
         btn.classList.add('done');
-        btn.textContent='已复制 '+btn.getAttribute('data-label');
+        btn.textContent='已复制';
+        setTimeout(function(){btn.classList.remove('done');btn.textContent=label;},1200);
       }).catch(function(){
-        btn.classList.add('done');
         btn.textContent='请长按复制 '+text;
+        setTimeout(function(){btn.textContent=label;},1600);
       });
     });
   });
