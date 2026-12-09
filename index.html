@@ -125,16 +125,14 @@ button,summary{font-family:inherit;color:inherit}
 .contact h2{font-size:clamp(40px,5vw,72px)}
 .reach{display:flex;flex-direction:column;margin-top:28px}
 .copy{
-  display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:14px;row-gap:2px;
-  justify-content:start;align-items:baseline;width:fit-content;max-width:100%;
-  min-height:52px;padding:12px 0;background:none;border:0;cursor:pointer;text-align:left;font:inherit;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  width:fit-content;max-width:100%;min-height:52px;padding:12px 0;
+  background:none;border:0;cursor:pointer;text-align:left;font:inherit;
 }
-.copy .k{grid-column:1/-1;font-size:12px;letter-spacing:.16em;color:var(--muted)}
+.copy .k{font-size:12px;letter-spacing:.16em;color:var(--muted)}
 .copy .v{font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
-.copy .s{font-size:12px;letter-spacing:.14em;color:var(--muted)}
 .copy:hover .v{color:#3d4a12}
-.copy:hover .s{color:#1a1916}
-.copy.done .s{color:#3d4a12}
+.copy.done .v{color:#3d4a12}
 .copy:active{transform:translateY(1px)}
 .side div{padding:8px 0}
 .side span{display:block;font-size:12px;letter-spacing:.14em;color:var(--muted)}
@@ -297,12 +295,12 @@ button,summary{font-family:inherit;color:inherit}
     <div class="contact">
       <div>
         <h2 class="reveal">约一次实习</h2>
-        <p class="lead reveal">校招和项目合作也可以。点一下就复制，我一般当天回。</p>
+        <p class="lead reveal">校招和项目合作也可以。附上岗位说明，我一般当天回。</p>
         <div class="reach">
-          <button type="button" class="copy" data-copy="19170280415@163.com"><span class="k">邮箱</span><span class="v">19170280415@163.com</span><span class="s">复制</span></button>
-          <button type="button" class="copy" data-copy="19355947571"><span class="k">手机</span><span class="v">19355947571</span><span class="s">复制</span></button>
-          <button type="button" class="copy" data-copy="I2763583218"><span class="k">微信</span><span class="v">I2763583218</span><span class="s">复制</span></button>
-          <button type="button" class="copy" data-copy="2763583218"><span class="k">QQ</span><span class="v">2763583218</span><span class="s">复制</span></button>
+          <button type="button" class="copy" data-copy="19170280415@163.com"><span class="k">邮箱</span><span class="v">19170280415@163.com</span></button>
+          <button type="button" class="copy" data-copy="19355947571"><span class="k">手机</span><span class="v">19355947571</span></button>
+          <button type="button" class="copy" data-copy="I2763583218"><span class="k">微信</span><span class="v">I2763583218</span></button>
+          <button type="button" class="copy" data-copy="2763583218"><span class="k">QQ</span><span class="v">2763583218</span></button>
         </div>
         <div class="actions reveal">
           <a class="btn btn-ink" href="https://github.com/qing-feng522" target="_blank" rel="noopener noreferrer">打开 GitHub</a>
@@ -393,16 +391,11 @@ button,summary{font-family:inherit;color:inherit}
     });
   }
   [].slice.call(document.querySelectorAll('.copy')).forEach(function(btn){
-    var status=btn.querySelector('.s');
     btn.addEventListener('click',function(){
       var text=btn.getAttribute('data-copy');
       copyText(text).then(function(){
         btn.classList.add('done');
-        status.textContent='已复制';
-        setTimeout(function(){btn.classList.remove('done');status.textContent='复制';},1400);
-      }).catch(function(){
-        status.textContent='长按复制';
-        setTimeout(function(){status.textContent='复制';},1600);
+        setTimeout(function(){btn.classList.remove('done');},900);
       });
     });
   });
