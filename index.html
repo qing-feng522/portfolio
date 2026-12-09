@@ -46,26 +46,13 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
 .skies{position:absolute;inset:0}
-.sky{position:absolute;inset:0;opacity:0;animation:season 16s infinite;transform:scale(1.06)}
-.sky:nth-child(1){animation-delay:0s;background:
-  radial-gradient(900px 520px at 72% 42%,rgba(255,176,72,.55),transparent 60%),
-  radial-gradient(700px 480px at 30% 70%,rgba(120,48,12,.45),transparent 55%),
-  linear-gradient(180deg,#3a2414 0%,#1a120c 55%,#07080a 100%)}
-.sky:nth-child(2){animation-delay:4s;background:
-  radial-gradient(860px 500px at 68% 38%,rgba(186,230,90,.42),transparent 58%),
-  radial-gradient(640px 420px at 24% 72%,rgba(16,70,40,.4),transparent 55%),
-  linear-gradient(180deg,#163024 0%,#0c1612 60%,#07080a 100%)}
-.sky:nth-child(3){animation-delay:8s;background:
-  radial-gradient(820px 460px at 70% 36%,rgba(210,228,255,.38),transparent 60%),
-  radial-gradient(600px 400px at 28% 74%,rgba(40,70,110,.35),transparent 55%),
-  linear-gradient(180deg,#1a2430 0%,#0c1218 58%,#07080a 100%)}
-.sky:nth-child(4){animation-delay:12s;background:
-  radial-gradient(840px 480px at 66% 40%,rgba(255,186,214,.4),transparent 58%),
-  radial-gradient(620px 400px at 26% 70%,rgba(90,120,70,.28),transparent 55%),
-  linear-gradient(180deg,#2a2030 0%,#120e14 58%,#07080a 100%)}
-.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.2) 48%,rgba(0,0,0,.35) 100%)}
+.sky{position:absolute;inset:0;opacity:0;animation:season 16s infinite;background-size:cover;background-position:center 40%}
+.sky:nth-child(1){animation-delay:-1.2s;background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18) 55%,rgba(0,0,0,.35)),url("seasons/autumn.jpg")}
+.sky:nth-child(2){animation-delay:4s;background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18) 55%,rgba(0,0,0,.35)),url("seasons/summer.jpg")}
+.sky:nth-child(3){animation-delay:8s;background-image:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.2) 55%,rgba(0,0,0,.4)),url("seasons/winter.jpg")}
+.sky:nth-child(4){animation-delay:12s;background-image:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.18) 55%,rgba(0,0,0,.38)),url("seasons/spring.jpg")}
 @keyframes season{
-  0%{opacity:0} 8%{opacity:1} 25%{opacity:1} 33%{opacity:0} 100%{opacity:0}
+  0%{opacity:0} 5%{opacity:1} 22%{opacity:1} 28%{opacity:0} 100%{opacity:0}
 }
 .veil{position:absolute;inset:auto 0 0 0;height:28vh;background:linear-gradient(to top,var(--bg),transparent);z-index:1}
 .hero-copy{position:relative;z-index:2;padding:0 8vw 12vh;max-width:920px}
