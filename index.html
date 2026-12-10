@@ -134,6 +134,15 @@ button,summary{font-family:inherit;color:inherit}
 .copy:hover .v{color:#3d4a12}
 .copy.done .v{color:#3d4a12}
 .copy:active{transform:translateY(1px)}
+.toast{
+  position:fixed;left:50%;top:50%;z-index:60;
+  transform:translate(-50%,-50%);
+  padding:10px 18px;border-radius:999px;
+  background:#1a1916;color:#f6f3ea;
+  font-size:14px;letter-spacing:.12em;
+  opacity:0;pointer-events:none;transition:opacity .15s ease;
+}
+.toast.show{opacity:1}
 .side div{padding:8px 0}
 .side span{display:block;font-size:12px;letter-spacing:.14em;color:var(--muted)}
 .foot{padding:28px var(--edge) 40px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:12px}
@@ -242,6 +251,18 @@ button,summary{font-family:inherit;color:inherit}
         </div>
       </details>
       <details class="piece">
+        <summary><span class="year">2026</span><span class="name">万界图书馆 · 苏丹篇</span><span class="meta">D 组课题 · 第一单元</span></summary>
+        <div class="panel">
+          <p>图书馆选题的第一单元。我写了苏丹篇的分镜剧本，并用 AI 出图把同一张脸、同一件长袍和头巾系法改到能对上。</p>
+          <ul class="tags"><li>分镜剧本</li><li>角色设定</li><li>AI 出图</li></ul>
+          <ul>
+            <li>23 个镜头，按写实电影分镜来写：图书馆相遇、记忆觉醒、回国寻证、追杀、获救、觉醒反击。</li>
+            <li>人物是沙特青年苏丹、图书馆管理员和反派白噪。苏丹的日常以一张坚毅脸为基准，再派生思索、震惊和觉醒。</li>
+            <li>战斗造型单独做蒙面，只露眼神，或露出鼻子、遮住嘴巴。头巾按面纱式、头带式、背带式分开，长袍保持同一件。</li>
+          </ul>
+        </div>
+      </details>
+      <details class="piece">
         <summary><span class="year">2025</span><span class="name">单目视觉目标测量装置</span><span class="meta">电赛 · 上海赛区参与奖</span></summary>
         <div class="panel">
           <p>STM32 配合 K230 测量距离和尺寸，串口屏显示结果，并用采样电阻监测电流。</p>
@@ -316,6 +337,7 @@ button,summary{font-family:inherit;color:inherit}
   </section>
 </main>
 
+<div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
 <footer class="foot">
   <span>吕浩 · qingfeng-522.site</span>
   <span>19355947571 · 微信 I2763583218 · QQ 2763583218</span>
@@ -390,12 +412,19 @@ button,summary{font-family:inherit;color:inherit}
       reject();
     });
   }
+  var toast=document.getElementById('toast');
+  var toastTimer;
   [].slice.call(document.querySelectorAll('.copy')).forEach(function(btn){
     btn.addEventListener('click',function(){
       var text=btn.getAttribute('data-copy');
       copyText(text).then(function(){
         btn.classList.add('done');
-        setTimeout(function(){btn.classList.remove('done');},900);
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer=setTimeout(function(){
+          btn.classList.remove('done');
+          toast.classList.remove('show');
+        },900);
       });
     });
   });
