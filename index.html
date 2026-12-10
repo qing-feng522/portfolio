@@ -1,250 +1,477 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-type="service">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>吕浩 · 嵌入式 / 端侧开发实习</title>
-<meta name="description" content="吕浩，上海建桥学院计算机 2027 届。主投嵌入式与端侧开发实习，上海可即时到岗。">
+<title>吕浩的个人网站 · 嵌入式 / 端侧 / AIGC 开发实习</title>
+<meta name="description" content="吕浩，上海建桥学院计算机 2027 届，中共党员。主投嵌入式、端侧与 AIGC 开发实习，上海可即时到岗。">
 <meta name="author" content="吕浩">
-<meta name="page-type" content="service">
-<meta name="site-kind" content="other">
-<meta name="theme-color" content="#141611">
+<meta name="theme-color" content="#0b1013">
 <link rel="canonical" href="https://qingfeng-522.site/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:site_name" content="吕浩">
+<meta property="og:site_name" content="吕浩的个人网站">
 <meta property="og:url" content="https://qingfeng-522.site/">
-<meta property="og:title" content="吕浩 · 嵌入式 / 端侧开发实习">
-<meta property="og:description" content="主投嵌入式与端侧开发实习。学年 GPA 3.80，专业前 5%。嵌入式竞赛东部赛区三等奖。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141611'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23e7f56a'/%3E%3C/svg%3E">
+<meta property="og:title" content="吕浩的个人网站 · 嵌入式 / 端侧 / AIGC 开发实习">
+<meta property="og:description" content="主投嵌入式、端侧与 AIGC 方向。学年 GPA 3.80（前 5%），嵌入式竞赛东部赛区三等奖。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1013'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500&display=swap">
 <style>
 :root{
-  --paper:#f3efe6;--ink:#1a1916;--muted:#5e5a52;--line:rgba(26,25,22,.14);
-  --photo:#141611;--lime:#e7f56a;
-  --serif:"Noto Serif SC",Songti SC,STSong,serif;
-  --sans:"Noto Sans SC","Microsoft YaHei",sans-serif;
-  --edge:clamp(20px,4vw,72px);
+  --ink:#0b1013;
+  --panel:rgba(14,19,23,0.84);
+  --line:rgba(255,255,255,0.08);
+  --hover:rgba(255,255,255,0.065);
+  --text:#ffffff;
+  --soft:rgba(255,255,255,0.74);
+  --muted:rgba(255,255,255,0.60);
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --morph:0.5s;
+  --edge:clamp(20px,3.4vw,52px);
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{overflow-x:clip}
-html{scroll-padding-top:80px}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.7}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:88px}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:"Geist","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  font-weight:400;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
 a{color:inherit;text-decoration:none}
-ul{list-style:none}
-button,summary{font-family:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-::selection{background:#e7f56a;color:#1a1916}
-.skip{position:absolute;left:16px;top:-48px;background:var(--lime);color:#141611;padding:8px 12px;z-index:50}
+button{background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+img{display:block}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+::selection{background:#fff;color:#0b1013}
+.skip{position:absolute;left:16px;top:-48px;background:#fff;color:#0b1013;padding:8px 12px;z-index:80;border-radius:8px}
 .skip:focus{top:16px}
-.edge{padding-left:var(--edge);padding-right:var(--edge)}
 
-.nav{
-  position:fixed;inset:0 0 auto 0;z-index:50;height:72px;
-  display:flex;align-items:center;justify-content:space-between;
-  color:#f6f3ea;
+.header{position:fixed;top:0;left:0;right:0;z-index:20}
+.header.scrolled{background:rgba(11,16,19,0.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.bar{
+  height:76px;padding:0 var(--edge);
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
 }
-.nav.scrolled{
-  background:#f3efe6;
-  color:#1a1916;
-  backdrop-filter:blur(12px);
+.logo{justify-self:start;font-size:15px;font-weight:500;letter-spacing:.14em}
+.actions{justify-self:end;display:flex;align-items:center;gap:10px}
+.links{display:flex;align-items:center;gap:26px;margin:0;padding:0}
+.trigger,.plain-link{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 0;
+  font-size:14.5px;color:var(--soft);transition:color .25s ease;
 }
-.nav.scrolled .nav-links a{color:rgba(26,25,22,.62)}
-.nav.scrolled .nav-links a:hover,.nav.scrolled .nav-links a.active{color:#1a1916}
-.nav.scrolled .nav-cta{border-color:rgba(26,25,22,.35);color:#1a1916}
-.nav.scrolled .nav-cta:hover{background:#1a1916;color:#f6f3ea}
-.logo{letter-spacing:.18em;font-size:13px;font-weight:500}
-.nav-links{display:flex;gap:8px;position:relative;z-index:2}
-.nav-links a{font-size:13px;letter-spacing:.12em;color:rgba(246,243,234,.78);display:inline-flex;align-items:center;min-height:44px;padding:0 14px;position:relative;z-index:2}
-.nav-links a:hover,.nav-links a.active{color:#f6f3ea}
-.nav-cta{
-  min-height:44px;display:inline-flex;align-items:center;padding:0 16px;
-  border:1px solid rgba(246,243,234,.4);border-radius:999px;font-size:13px;letter-spacing:.08em;
+.trigger:hover,.plain-link:hover,.trigger[aria-expanded="true"]{color:#fff}
+.trigger svg{transition:transform .35s var(--ease)}
+.trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+.cta{
+  display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:999px;
+  background:#fff;color:#0b0f12;font-size:14px;font-weight:500;transition:.25s;
 }
-.nav-cta:hover{background:#f6f3ea;color:#141611}
-.nav-cta:active{transform:translateY(1px)}
+.cta:hover{background:#e9eef0;transform:translateY(-1px)}
+.menu-btn{
+  display:none;width:36px;height:32px;border-radius:999px;
+  background:rgba(255,255,255,0.12);align-items:center;justify-content:center;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
 
-.hero{position:relative;min-height:100dvh;display:flex;align-items:flex-end;color:#f6f3ea;background:#141611;overflow:hidden}
-.skies{position:absolute;inset:0;pointer-events:none}
-.sky{position:absolute;inset:0;opacity:0;visibility:hidden;background-size:cover;background-position:center 42%;will-change:transform,opacity;pointer-events:none}
-.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,22,17,.78),rgba(20,22,17,.18) 62%,rgba(20,22,17,.42));z-index:1;pointer-events:none}
-.hero-copy{position:relative;z-index:2;width:min(1120px,100%);padding-bottom:12vh}
-.kicker{font-size:13px;letter-spacing:.18em;color:rgba(246,243,234,.78);margin-bottom:18px}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,6.4vw,88px);line-height:1.08;letter-spacing:.02em;max-width:11em;overflow-wrap:anywhere}
-.hero h1 em{font-style:normal;color:var(--lime)}
-.fact{margin-top:18px;font-size:16px;color:#f6f3ea}
-.honor{margin-top:14px;font-size:14px;letter-spacing:.04em;color:var(--lime)}
-.lead{margin-top:12px;max-width:38em;font-size:16px}
-.hero .lead{color:rgba(246,243,234,.84)}
-.sheet .lead{color:#3c3933}
-.actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-size:15px;will-change:transform}
-.btn-lime{background:var(--lime);color:#171910;font-weight:500}
-.btn-lime:hover{transform:translateY(-2px)}
-.btn-lime:active{transform:translateY(1px) scale(.98)}
-.btn-ghost{border:1px solid rgba(246,243,234,.45);color:#f6f3ea}
-.btn-ghost:hover{background:#f6f3ea;color:#141611;transform:translateY(-2px)}
-.btn-ghost:active{transform:translateY(1px)}
-.btn-ink{background:#1a1916;color:#f6f3ea}
-.btn-ink:hover{transform:translateY(-2px)}
-.btn-ink:active{transform:translateY(1px) scale(.98)}
-.season-ui{position:absolute;z-index:2;right:var(--edge);bottom:36px;display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.18em}
-.dots{display:flex;gap:6px}
-.dots b{width:6px;height:6px;border-radius:50%;background:rgba(246,243,234,.35);display:block}
-.dots b.on{background:var(--lime)}
-
-.sheet{padding-top:88px;padding-bottom:88px;scroll-margin-top:84px}
-#contact{min-height:100dvh}
-.sheet h2{font-family:var(--serif);font-size:clamp(32px,4vw,56px);font-weight:600;line-height:1.2;letter-spacing:.02em;overflow-wrap:anywhere}
-.about-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:56px;margin-top:32px;align-items:start}
-.about-grid p{color:#3c3933;margin-bottom:14px;font-size:16px}
-.facts div{padding:10px 0}
-.facts span{display:block;font-size:12px;letter-spacing:.14em;color:var(--muted)}
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
-.skill b{display:block;font-family:var(--serif);font-weight:600;margin-bottom:8px}
-.skill p{color:#3c3933;font-size:14px}
-.note{margin-top:18px;color:var(--muted);font-size:13px}
-
-.work{margin-top:36px}
-.work summary{
-  display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:baseline;
-  padding:18px 0;cursor:pointer;list-style:none;min-height:44px;
+.dd{
+  --x:0px;--w:400px;--h:300px;--s:0.97;
+  position:absolute;top:64px;left:0;width:var(--w);height:var(--h);
+  transform:translateX(var(--x)) scale(var(--s));transform-origin:50% 0;
+  opacity:0;pointer-events:none;border-radius:16px;background:var(--panel);
+  border:1px solid var(--line);
+  box-shadow:0 30px 70px -25px rgba(0,0,0,0.65),0 2px 10px rgba(0,0,0,0.2);
+  -webkit-backdrop-filter:blur(22px) saturate(140%);
+  backdrop-filter:blur(22px) saturate(140%);
+  overflow:hidden;
+  transition:transform var(--morph) var(--ease),width var(--morph) var(--ease),height var(--morph) var(--ease),opacity .3s ease;
 }
-.work summary::-webkit-details-marker{display:none}
-.work summary:hover{transform:translateY(-2px)}
-.year{font-size:13px;letter-spacing:.08em;color:var(--muted)}
-.name{font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);font-weight:600}
-.meta{font-size:13px;color:var(--muted);text-align:right}
-.panel{padding:0 0 12px 88px;max-width:720px}
-.panel p{color:#3c3933;font-size:16px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.tags li{font-size:12px;background:#e7e1d6;border-radius:999px;padding:4px 10px}
-.panel li{color:#3c3933;font-size:15px;margin-top:8px}
-
-.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.7fr);gap:48px;align-items:end}
-.contact h2{font-size:clamp(40px,5vw,72px)}
-.reach{display:flex;flex-direction:column;margin-top:28px}
-.copy{
-  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
-  width:fit-content;max-width:100%;min-height:52px;padding:12px 0;
-  background:none;border:0;cursor:pointer;text-align:left;font:inherit;
+.dd.open{--s:1;opacity:1;pointer-events:auto}
+.dd.instant{transition:opacity .3s ease,transform var(--morph) var(--ease)}
+.dd.instant.snap{transition:none}
+.dd>.panel{
+  position:absolute;top:0;left:0;opacity:0;visibility:hidden;filter:blur(8px);transform:translateX(0);
+  transition:opacity .26s ease,transform var(--morph) var(--ease),filter .4s ease,visibility 0s linear var(--morph);
 }
-.copy .k{font-size:12px;letter-spacing:.16em;color:var(--muted)}
-.copy .v{font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
-.copy:hover .v{color:#3d4a12}
-.copy.done .v{color:#3d4a12}
-.copy:active{transform:translateY(1px)}
+.dd>.panel[data-state="exit-left"]{transform:translateX(-56px)}
+.dd>.panel[data-state="exit-right"]{transform:translateX(56px)}
+.dd>.panel[data-state="active"]{
+  opacity:1;visibility:visible;filter:blur(0);transform:translateX(0);
+  transition:opacity .36s ease .06s,transform var(--morph) var(--ease),filter .45s ease .04s,visibility 0s;
+}
+.dd>.panel.snap{transition:none !important}
+#p-direction{width:420px;padding:8px;display:flex;flex-direction:column;gap:2px}
+#p-path{width:232px;padding:8px;display:flex;flex-direction:column;gap:2px}
+#p-work{width:460px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.role-pick,.r-link{
+  display:flex;align-items:center;border-radius:10px;transition:background .25s;
+}
+.role-pick{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:14px 16px}
+.role-pick strong{font-size:15px;font-weight:500}
+.role-pick span{font-size:13px;line-height:1.42;color:var(--muted)}
+.role-pick:hover,.role-pick.is-active,.r-link:hover,.r-link:focus-visible{background:var(--hover)}
+.r-link{flex:1;justify-content:space-between;gap:16px;min-height:40px;padding:0 12px;font-size:15px}
+.r-link em{font-style:normal;color:var(--muted);font-size:13px}
+
+.sheet{
+  position:absolute;top:68px;left:12px;right:12px;padding:10px;border-radius:16px;
+  background:var(--panel);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(22px) saturate(140%);
+  backdrop-filter:blur(22px) saturate(140%);
+  max-height:calc(100svh - 90px);overflow:auto;
+  opacity:0;visibility:hidden;transform:translateY(-6px) scale(0.98);transform-origin:50% 0;
+  transition:opacity .3s ease,transform .45s var(--ease),visibility 0s linear .45s;
+}
+.sheet.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .45s var(--ease),visibility 0s}
+.sheet h3{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 12px 6px}
+.sheet a,.sheet .role-pick{
+  display:block;width:100%;padding:10px 12px;border-radius:9px;font-size:15px;text-align:left;
+}
+.sheet .role-pick{flex-direction:row;align-items:baseline;gap:10px}
+.sheet .role-pick span{font-size:13px}
+.sheet a:hover,.sheet .role-pick:hover,.sheet .role-pick.is-active{background:var(--hover)}
+
+.hero{
+  position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;
+}
+.skies{position:absolute;inset:0;z-index:-2;animation:heroIn 2.4s var(--ease) both}
+.sky{position:absolute;inset:0;background:#1b2a30 center 45%/cover no-repeat;opacity:0;visibility:hidden}
+@keyframes heroIn{from{transform:scale(1.08);filter:brightness(0.6)}to{transform:scale(1);filter:brightness(1)}}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(to bottom,rgba(6,10,12,0.35) 0%,rgba(6,10,12,0) 22%),
+    linear-gradient(to top,rgba(6,9,11,0.8) 0%,rgba(6,9,11,0.25) 30%,rgba(6,9,11,0) 55%);
+}
+.scroll-cue{
+  position:absolute;left:50%;top:44%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:16px;font-size:13.5px;letter-spacing:.01em;
+  color:rgba(255,255,255,0.92);text-shadow:0 1px 12px rgba(0,0,0,0.35);
+  pointer-events:none;
+}
+.scroll-cue span:first-child,.scroll-cue span:last-child{opacity:.8}
+.hero-foot{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:28px;
+  padding:0 var(--edge) 36px;
+}
+.hero-foot h1{margin:8px 0 10px;font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1.12;letter-spacing:-.02em}
+.kicker{margin:0;font-size:13px;letter-spacing:.08em;color:rgba(255,255,255,0.82)}
+.lead{margin:0;max-width:640px;font-size:14.5px;line-height:1.55;color:var(--soft)}
+.season-ui{display:flex;align-items:center;gap:12px;flex:none;padding-bottom:8px;font-size:13px;letter-spacing:.12em}
+.dots{display:flex;gap:8px}
+.dots b{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.35)}
+.dots b.on{background:#fff}
+
+.block{padding:96px var(--edge)}
+.block h2{margin:0 0 8px;font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.02em}
+.sec-sub{margin:0 0 32px;color:var(--muted);font-size:14.5px}
+.about-grid,.contact-grid{display:grid;grid-template-columns:1.45fr .85fr;gap:28px;align-items:start}
+.about-grid p{margin:0 0 14px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.fact,.side div,.edu-card,.skill-group,.honor-card,.work-item,.piece,.portrait{
+  background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:16px;
+}
+.fact,.side div{padding:14px 16px}
+.fact .k,.side span{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.fact .v{font-size:15px}
+.portrait{aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;color:var(--muted)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait .ph{font-size:13px;letter-spacing:.08em}
+.repick{margin-top:18px;color:var(--soft);font-size:14px;border-bottom:1px solid rgba(255,255,255,0.35);padding-bottom:2px}
+.edu-card,.skill-group,.honor-card,.work-item{padding:22px}
+.edu-top,.work-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.edu-top .school,.work-top .role{font-size:18px;font-weight:500}
+.time,.edu-note .k{color:var(--muted);font-size:14px}
+.edu-note{margin:6px 0}
+.courses{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.courses li,.tags li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--soft)}
+.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.skill-group h3,.honor-card h3{margin:0 0 12px;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:.04em}
+.skill-group ul{display:flex;flex-wrap:wrap;gap:8px}
+.skill-group.dim,.piece.dim{opacity:.42}
+.honor-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.honor-card li{padding:4px 0;font-size:14.5px}
+.work-item{margin-bottom:12px}
+.work-item p{margin:0;color:var(--soft);font-size:14.5px}
+.piece{margin-bottom:10px;overflow:hidden}
+.piece summary{display:flex;align-items:baseline;gap:14px;padding:18px 20px;cursor:pointer;list-style:none}
+.piece summary::-webkit-details-marker{display:none}
+.piece .year{color:var(--muted);font-size:13px}
+.piece .name{flex:1;font-size:16px;font-weight:500}
+.piece .meta{color:var(--muted);font-size:12px}
+.piece .panel{padding:0 20px 18px}
+.piece .panel>p{margin:0 0 12px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.piece .panel ul:not(.tags) li{position:relative;padding-left:14px;margin:6px 0;color:var(--soft);font-size:14.5px}
+.piece .panel ul:not(.tags) li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.7)}
+.piece.match{border-color:rgba(255,255,255,0.28)}
+.contact-grid .side{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
-.act{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;font-size:14px;letter-spacing:.08em;border-bottom:1px solid #1a1916}
-.act:hover{color:#3d4a12}
-.gh{display:inline-block;margin-top:28px;font-family:var(--serif);font-size:clamp(20px,2.2vw,28px);font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.copy{display:flex;align-items:baseline;gap:14px;padding:8px 0;text-align:left}
+.copy .k{width:3em;font-size:13px;color:var(--muted)}
+.copy .v{font-size:clamp(18px,2vw,26px);font-weight:500}
+.act{margin-bottom:10px;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid #fff;font-size:14px}
+.gh{display:inline-block;margin-top:22px;font-size:clamp(18px,2vw,26px);font-weight:500;overflow-wrap:anywhere}
+.print-btn{margin-top:22px;height:32px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,.28);font-size:14px}
+.print-btn:hover{background:#fff;color:#0b0f12}
+.foot{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:28px var(--edge) 36px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);
+}
 .toast{
-  position:fixed;left:50%;top:50%;z-index:60;
-  transform:translate(-50%,-50%);
-  padding:10px 18px;border-radius:999px;
-  background:#1a1916;color:#f6f3ea;
-  font-size:14px;letter-spacing:.12em;
-  opacity:0;pointer-events:none;transition:opacity .15s ease;
+  position:fixed;left:50%;top:50%;z-index:60;transform:translate(-50%,-50%);
+  padding:10px 18px;border-radius:999px;background:#fff;color:#0b0f12;
+  font-size:14px;letter-spacing:.12em;opacity:0;pointer-events:none;transition:opacity .15s ease;
 }
 .toast.show{opacity:1}
-.side div{padding:8px 0}
-.side span{display:block;font-size:12px;letter-spacing:.14em;color:var(--muted)}
-.foot{padding:28px var(--edge) 40px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:12px}
-.foot a:hover{color:var(--ink)}
 
-@media(max-width:1100px){
-  .skills{grid-template-columns:1fr 1fr}
+.intro-mask{
+  position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:rgba(6,9,11,0.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
 }
-@media(max-width:860px){
-  .nav-cta{display:none}
-  .nav-links{gap:0}
-  .nav-links a{padding:0 8px;letter-spacing:.08em}
-  .about-grid,.contact,.work summary{grid-template-columns:1fr}
-  .skills{grid-template-columns:1fr 1fr}
-  .panel{padding-left:0}
-  .meta{text-align:left}
-  .foot{flex-direction:column}
-  .hero-copy{padding-bottom:16vh}
+.intro-mask.closed{opacity:0;pointer-events:none}
+.intro-card{
+  width:min(520px,100%);padding:28px;border-radius:16px;background:var(--panel);
+  border:1px solid var(--line);box-shadow:0 30px 70px -25px rgba(0,0,0,.65);
 }
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .btn-lime:hover,.btn-ghost:hover,.btn-ink:hover,.work summary:hover{transform:none}
+.intro-kicker{margin:0 0 8px;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.intro-card h2{margin:0 0 8px;font-size:clamp(22px,3vw,28px);font-weight:500}
+.intro-sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+.intro-options{display:flex;flex-direction:column;gap:8px}
+.intro-opt{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+  padding:14px 16px;border-radius:12px;border:1px solid var(--line);transition:background .25s;
+}
+.intro-opt:hover{background:var(--hover)}
+.intro-opt .opt-name{font-size:16px;font-weight:500}
+.intro-opt .opt-desc{font-size:13px;color:var(--muted)}
+
+@media (max-width:980px){
+  .about-grid,.contact-grid,.honor-grid{grid-template-columns:1fr}
+  .skill-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .bar{grid-template-columns:1fr auto}
+  .desktop-nav{display:none}
+  .menu-btn{display:inline-flex}
+  .hero-foot{flex-direction:column;align-items:flex-start}
+  .facts,.contact-grid .side,.skill-grid{grid-template-columns:1fr}
+}
+@media (min-width:861px){.sheet{display:none}}
+@media (max-height:720px){.scroll-cue{top:34%}}
+@media (prefers-reduced-motion:reduce){
+  :root{--morph:.01s}
+  *,*::before,*::after{animation-duration:.01s !important;animation-delay:0s !important}
+  .dd>.panel{filter:none !important}
+}
+@page{size:A4;margin:12mm}
+@media print{
+  .header,.scroll-cue,.skies,.hero::after,.sheet,.toast,.intro-mask,.season-ui,.menu-btn,.print-btn,.act{display:none !important}
+  body{background:#fff;color:#000}
+  .hero{height:auto;min-height:0;overflow:visible}
+  .hero-foot{position:static;padding:0 0 16px;color:#000}
+  .lead,.kicker,.about-grid p,.piece .panel>p,.work-item p,.fact .k,.side span{color:#333}
+  .fact,.side div,.edu-card,.skill-group,.honor-card,.work-item,.piece,.portrait{background:#fff;border-color:#ccc;break-inside:avoid}
+  .skill-group.dim,.piece.dim{opacity:1}
+  .piece .panel{display:block !important}
+  a{color:#000}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#about">跳到正文</a>
-<header class="nav edge">
-  <a class="logo" href="#top">吕浩</a>
-  <nav class="nav-links" aria-label="页面导航">
-    <a href="#about">关于</a>
-    <a href="#work">作品</a>
-    <a href="#contact">联系</a>
-  </nav>
-  <a class="nav-cta" href="mailto:19170280415@163.com">发邮件约实习</a>
+<header class="header" id="header">
+  <div class="bar">
+    <a class="logo" href="#top">吕浩</a>
+    <nav class="desktop-nav" id="nav" aria-label="页面导航">
+      <ul class="links">
+        <li><button type="button" class="trigger" data-menu="direction" aria-expanded="false">方向 <svg width="8" height="5" viewBox="0 0 8 5" aria-hidden="true"><path d="M1 1l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+        <li><button type="button" class="trigger" data-menu="path" aria-expanded="false">经历 <svg width="8" height="5" viewBox="0 0 8 5" aria-hidden="true"><path d="M1 1l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+        <li><button type="button" class="trigger" data-menu="work" aria-expanded="false">作品 <svg width="8" height="5" viewBox="0 0 8 5" aria-hidden="true"><path d="M1 1l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+        <li><a class="plain-link" id="story-link" href="#contact">联系</a></li>
+      </ul>
+      <div class="dd" id="dd">
+        <div class="panel" id="p-direction" data-panel="direction">
+          <button type="button" class="role-pick is-active" data-role="embedded"><strong>嵌入式</strong><span>C · STM32 · 外设联调 · 通信协议</span></button>
+          <button type="button" class="role-pick" data-role="device"><strong>端侧 / 鸿蒙</strong><span>OpenHarmony · ArkTS · 硬件联动</span></button>
+          <button type="button" class="role-pick" data-role="aigc"><strong>AIGC</strong><span>ComfyUI · Liblib · PyTorch · AI 出图</span></button>
+        </div>
+        <div class="panel" id="p-path" data-panel="path">
+          <a class="r-link" href="#about">介绍</a>
+          <a class="r-link" href="#education">教育</a>
+          <a class="r-link" href="#skills">技能</a>
+          <a class="r-link" href="#work">项目</a>
+          <a class="r-link" href="#honors">荣誉</a>
+          <a class="r-link" href="#worklife">学生工作</a>
+        </div>
+        <div class="panel" id="p-work" data-panel="work">
+          <a class="r-link" href="#p-bead">智能拼豆引导系统<em>2026</em></a>
+          <a class="r-link" href="#p-greenhouse">智慧大棚环境监控<em>2026</em></a>
+          <a class="r-link" href="#p-library">万界图书馆<em>2026</em></a>
+          <a class="r-link" href="#p-vision">单目视觉目标测量装置<em>2025</em></a>
+          <a class="r-link" href="#p-meet">会议室预约小程序<em>2025</em></a>
+          <a class="r-link" href="#p-douluo">斗罗人生模拟器<em>2025</em></a>
+          <a class="r-link" href="#p-dl">Python 深度学习课程实践<em>2026</em></a>
+          <a class="r-link" href="#p-other">其他实践<em>2024</em></a>
+        </div>
+      </div>
+    </nav>
+    <div class="actions">
+      <a class="cta" href="mailto:19170280415@163.com">发邮件</a>
+      <button type="button" class="menu-btn" aria-label="打开菜单" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h12M2 10.5h12" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="sheet" id="sheet">
+    <h3>方向</h3>
+    <button type="button" class="role-pick is-active" data-role="embedded"><strong>嵌入式</strong><span>C · STM32</span></button>
+    <button type="button" class="role-pick" data-role="device"><strong>端侧 / 鸿蒙</strong><span>OpenHarmony</span></button>
+    <button type="button" class="role-pick" data-role="aigc"><strong>AIGC</strong><span>ComfyUI · PyTorch</span></button>
+    <h3>经历</h3>
+    <a href="#about">介绍</a>
+    <a href="#education">教育</a>
+    <a href="#skills">技能</a>
+    <a href="#work">项目</a>
+    <a href="#honors">荣誉</a>
+    <a href="#worklife">学生工作</a>
+    <h3>作品</h3>
+    <a href="#p-bead">智能拼豆引导系统</a>
+    <a href="#p-greenhouse">智慧大棚环境监控</a>
+    <a href="#p-library">万界图书馆</a>
+    <a href="#p-vision">单目视觉目标测量装置</a>
+    <a href="#p-meet">会议室预约小程序</a>
+    <a href="#p-douluo">斗罗人生模拟器</a>
+    <a href="#p-dl">Python 深度学习课程实践</a>
+    <a href="#p-other">其他实践</a>
+    <h3>联系</h3>
+    <a href="#contact">联系方式</a>
+    <a href="mailto:19170280415@163.com">发邮件</a>
+  </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="skies" aria-hidden="true">
-      <div class="sky" data-enter></div><div class="sky"></div><div class="sky"></div><div class="sky"></div>
-    </div>
-    <div class="veil"></div>
-    <div class="hero-copy edge">
-      <p class="kicker enter">求职方向 · 上海建桥学院 · 2027 届</p>
-      <h1 class="enter">嵌入式 / 端侧<br><em>开发实习</em></h1>
-      <p class="fact enter">主投这一岗。学年 GPA 3.80 / 4.0，专业前 5%。可即时到岗。</p>
-      <p class="honor enter">核心荣誉 · 第九届嵌入式竞赛东部赛区三等奖 · 第一完成人</p>
-      <p class="lead enter">OpenHarmony 终端、STM32 测量和会议室预约都做过，能演示。</p>
-      <div class="actions enter">
-        <a class="btn btn-lime" href="#work">看做过的系统</a>
-        <a class="btn btn-ghost" href="#contact">发邮件约实习</a>
-      </div>
+<section class="hero" id="top" aria-label="吕浩">
+  <div class="skies" aria-hidden="true">
+    <div class="sky"></div><div class="sky"></div><div class="sky"></div><div class="sky"></div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span>(</span><span>向下</span><span>)</span></div>
+  <div class="hero-foot">
+    <div>
+      <p class="kicker">吕浩 · 上海建桥学院 · 2027 届</p>
+      <h1 id="roleTitle">嵌入式软件开发实习</h1>
+      <p class="lead" id="roleLead"></p>
     </div>
     <div class="season-ui"><span id="season"></span><span class="dots" id="dots" aria-hidden="true"><b></b><b></b><b></b><b></b></span></div>
-  </section>
+  </div>
+</section>
 
-  <section class="sheet edge" id="about">
-    <h2 class="reveal">先把东西跑起来</h2>
+<main>
+  <section class="block" id="about">
+    <h2>关于我</h2>
+    <p class="sec-sub">计算机科学与技术 2027 届，中共党员，在校期间兼顾课程、竞赛与学生工作。</p>
     <div class="about-grid">
-      <div class="reveal">
-        <p>我是上海建桥学院计算机科学与技术专业的本科生。看不懂的接口，先写最小例子跑通，再谈设计。</p>
-        <p>在 OpenHarmony 上写过终端侧的 C 和 App 侧的 ArkTS，自己定过 TCP 帧：帧头、长度、CRC16、分片和 ACK 重发。STM32 配合视觉模块做过测量。MySQL 建模、接口联调和 Python 数据处理都有项目。</p>
-        <p>班长、辅导员助理、院团委外联部部长、党建中心监督考核部部长。这些事练的是把时间和诉求对齐，然后按时交付。</p>
+      <div>
+        <p>我是吕浩，上海建桥学院计算机科学与技术专业 2027 届本科生。在校期间围绕嵌入式与端侧开发积累项目，做过传感器采集、通信上报、硬件联调与云端联动，也持续实践 AIGC 工具链与模型训练。</p>
+        <p>担任班长与多项学生工作，习惯把事情拆成节点跟进；竞赛与项目中作为第一完成人牵头方案落地。希望在实习岗位上把已有的工程经验继续做深。</p>
+        <div class="facts">
+          <div class="fact"><span class="k">院校</span><span class="v">上海建桥学院 · 计算机科学与技术</span></div>
+          <div class="fact"><span class="k">政治面貌</span><span class="v">中共党员</span></div>
+          <div class="fact"><span class="k">届别</span><span class="v">2027 届本科</span></div>
+          <div class="fact"><span class="k">城市 / 到岗</span><span class="v">上海 · 可即时实习到岗</span></div>
+          <div class="fact"><span class="k">证书</span><span class="v">CET-4 · 计算机二级（C 语言）</span></div>
+          <div class="fact"><span class="k">公益</span><span class="v">志愿服务累计 500 小时</span></div>
+        </div>
+        <button type="button" class="repick" id="repickBtn">重新选择方向</button>
       </div>
-      <div class="facts reveal">
-        <div><span>院校</span>上海建桥学院 · 计算机科学与技术</div>
-        <div><span>证书</span>CET-4，全国计算机等级考试二级（C 语言）</div>
-        <div><span>主投</span>嵌入式 / 端侧开发</div>
-        <div><span>其他</span>后端、AIGC 有项目，不作为主投</div>
-        <div><span>到岗</span>在上海，可即时实习</div>
-      </div>
-    </div>
-    <div class="skills">
-      <div class="skill reveal"><b>端侧</b><p>C，OpenHarmony，ArkTS / ArkUI，STM32，外设联调。</p></div>
-      <div class="skill reveal"><b>后端</b><p>Java，Python，MySQL 三表，TCP / HTTP。Spring / MyBatis 学习中。</p></div>
-      <div class="skill reveal"><b>前端</b><p>TypeScript，Vite，HTML / CSS，微信小程序。React 学习中。</p></div>
-      <div class="skill reveal"><b>工具</b><p>Git，Docker 基础使用，Qt / PyQt。</p></div>
+      <aside class="portrait" id="portrait">
+        <img src="assets/portrait.png" alt="吕浩证件照" onerror="this.remove()">
+        <span class="ph">照片待补</span>
+      </aside>
     </div>
   </section>
 
-  <section class="sheet edge" id="work">
-    <h2 class="reveal">做过的系统</h2>
-    <div class="work">
-      <details class="piece" open>
-        <summary><span class="year">2026</span><span class="name">智能拼豆引导系统</span><span class="meta">毕业设计 · 独立完成</span></summary>
+  <section class="block" id="education">
+    <h2>教育背景</h2>
+    <p class="sec-sub">学业表现与主修课程。</p>
+    <div class="edu-card">
+      <div class="edu-top">
+        <span class="school">上海建桥学院 · 计算机科学与技术 · 本科</span>
+        <span class="time">2023.09 – 2027.06</span>
+      </div>
+      <p class="edu-note"><span class="k">GPA　</span><b>学年 3.80 / 4.0（专业前 5%）</b>｜总 3.17 / 4.0</p>
+      <p class="edu-note"><span class="k">主修课程　</span>C 语言程序设计、数据结构、操作系统、计算机网络、Java 程序设计</p>
+      <ul class="courses">
+        <li>C 语言程序设计</li><li>数据结构</li><li>操作系统</li><li>计算机网络</li><li>Java 程序设计</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <h2>专业技能</h2>
+    <p class="sec-sub">按方向罗列。当前方向相关的分组保持清晰，其余分组减弱。</p>
+    <div class="skill-grid">
+      <div class="skill-group" data-role="embedded">
+        <h3>嵌入式</h3>
+        <ul>
+          <li>C 语言</li><li>STM32 / F103 / F4</li><li>FreeRTOS 与任务调度</li><li>外设驱动与硬件联调</li><li>ADC / 采样电阻电流检测</li><li>UART · TCP · MQTT</li><li>数字电路基础</li>
+        </ul>
+      </div>
+      <div class="skill-group" data-role="device">
+        <h3>端侧 / 鸿蒙</h3>
+        <ul>
+          <li>OpenHarmony</li><li>ArkTS / ArkUI</li><li>LiteOS</li><li>STM32 硬件联动</li><li>端侧采集与控制</li>
+        </ul>
+      </div>
+      <div class="skill-group" data-role="aigc">
+        <h3>AIGC / AI</h3>
+        <ul>
+          <li>ComfyUI</li><li>Liblib（哩布哩布）</li><li>AI 出图与角色一致性控制</li><li>分镜剧本与角色设定</li><li>PyTorch</li><li>YOLOv8</li><li>图像分类</li>
+        </ul>
+      </div>
+      <div class="skill-group" data-role="backend">
+        <h3>后端</h3>
+        <ul>
+          <li>Java</li><li>Python</li><li>MySQL</li><li>TCP / HTTP 通信</li><li>Spring / MyBatis（学习中）</li>
+        </ul>
+      </div>
+      <div class="skill-group" data-role="frontend">
+        <h3>前端</h3>
+        <ul>
+          <li>TypeScript</li><li>Vite</li><li>HTML / CSS</li><li>微信小程序</li><li>React（学习中）</li>
+        </ul>
+      </div>
+      <div class="skill-group" data-role="tool">
+        <h3>工具</h3>
+        <ul>
+          <li>Git</li><li>Docker 基础</li><li>Qt / PyQt</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <h2>项目经历</h2>
+    <p class="sec-sub">和当前方向相关的项目排在前面。</p>
+    <div id="projectList">
+      <details class="piece" id="p-bead" data-role="device embedded" open>
+        <summary><span class="year">2026</span><span class="name">智能拼豆引导系统</span><span class="meta">毕设 · 独立完成</span></summary>
         <div class="panel">
-          <p>终端用 LCD 逐格点亮，App 从相册选图、量化成图纸再下发。通信协议是我设计的，单张图纸最大 6084 格。</p>
-          <ul class="tags"><li>OpenHarmony</li><li>C</li><li>ArkTS / ArkUI</li><li>TCP</li><li>CIELAB ΔE00</li></ul>
+          <p>面向拼豆手工的端侧引导系统：OpenHarmony 应用配合 C 端采集与图形匹配，输出拼豆点位与配色引导。</p>
+          <ul class="tags"><li>OpenHarmony</li><li>C</li><li>ArkTS</li><li>TCP</li><li>CIELAB ΔE00</li></ul>
           <ul>
-            <li>帧头、类型、长度、载荷、CRC16，支持分片、ACK 与超时重发。</li>
-            <li>网格 8×8 至 78×78，色数 16 / 32 / 48，用 CIELAB ΔE00 在 MARD 221 色卡中取最近色。</li>
-            <li>RK2206 跑 OpenHarmony LiteOS，按行驱动 LCD。ArkTS 做选图、预览、用料统计，图纸以 JSON 下发。</li>
+            <li>覆盖 6084 格点位匹配，CRC16 校验、分片传输与 ACK 重发保证通信可靠。</li>
+            <li>用 CIELAB ΔE00 做配色色差判断，输出最接近的拼豆色号。</li>
           </ul>
         </div>
       </details>
-      <details class="piece">
+      <details class="piece" id="p-greenhouse" data-role="embedded device">
         <summary><span class="year">2026</span><span class="name">智慧大棚环境监控</span><span class="meta">竞赛 · 第一完成人</span></summary>
         <div class="panel">
           <p>设备采集温湿度与光照，驱动补光和通风，经 MQTT 上报华为云 IoTDA。</p>
@@ -255,11 +482,11 @@ button,summary{font-family:inherit;color:inherit}
           </ul>
         </div>
       </details>
-      <details class="piece">
+      <details class="piece" id="p-library" data-role="aigc">
         <summary><span class="year">2026</span><span class="name">万界图书馆</span><span class="meta">独立完成</span></summary>
         <div class="panel">
-          <p>这个单元从剧本到角色设定都是我做的。分镜按写实电影来写，再用 AI 出图把同一张脸、同一件长袍和头巾系法改到能对上。</p>
-          <ul class="tags"><li>分镜剧本</li><li>角色设定</li><li>AI 出图</li></ul>
+          <p>从剧本到角色设定都是我做的。分镜按写实电影来写，再用 AI 出图把同一张脸、同一件长袍和头巾系法改到能对上。</p>
+          <ul class="tags"><li>AIGC</li><li>ComfyUI</li><li>Liblib</li><li>分镜剧本</li><li>角色设定</li><li>AI 出图</li></ul>
           <ul>
             <li>23 个镜头，按写实电影分镜来写：图书馆相遇、记忆觉醒、回国寻证、追杀、获救、觉醒反击。</li>
             <li>人物是沙特青年苏丹、图书馆管理员和反派白噪。苏丹的日常以一张坚毅脸为基准，再派生思索、震惊和觉醒。</li>
@@ -267,7 +494,7 @@ button,summary{font-family:inherit;color:inherit}
           </ul>
         </div>
       </details>
-      <details class="piece">
+      <details class="piece" id="p-vision" data-role="embedded">
         <summary><span class="year">2025</span><span class="name">单目视觉目标测量装置</span><span class="meta">电赛 · 上海赛区参与奖</span></summary>
         <div class="panel">
           <p>STM32 配合 K230 测量距离和尺寸，串口屏显示结果，并用采样电阻监测电流。</p>
@@ -279,7 +506,7 @@ button,summary{font-family:inherit;color:inherit}
           </ul>
         </div>
       </details>
-      <details class="piece">
+      <details class="piece" id="p-meet" data-role="backend">
         <summary><span class="year">2025</span><span class="name">会议室预约小程序</span><span class="meta">课程项目 · 独立完成</span></summary>
         <div class="panel">
           <p>微信小程序做预约，MySQL 三张表处理同一会议室的时间重叠。</p>
@@ -290,7 +517,7 @@ button,summary{font-family:inherit;color:inherit}
           </ul>
         </div>
       </details>
-      <details class="piece">
+      <details class="piece" id="p-douluo" data-role="frontend">
         <summary><span class="year">2025</span><span class="name">斗罗人生模拟器</span><span class="meta">个人项目 · 独立完成</span></summary>
         <div class="panel">
           <p>TypeScript 与 Vite 的文字养成游戏，按 game、story、world、ui 四层拆分，打包成单文件 HTML。</p>
@@ -300,14 +527,14 @@ button,summary{font-family:inherit;color:inherit}
           </ul>
         </div>
       </details>
-      <details class="piece">
+      <details class="piece" id="p-dl" data-role="aigc">
         <summary><span class="year">2026</span><span class="name">Python 深度学习课程实践</span><span class="meta">课程实践</span></summary>
         <div class="panel">
           <p>PyTorch 做了简化版 YOLOv8 车辆检测（VOC2007 六类）和 CIFAR-10 分类，另有迷宫求解。</p>
-          <ul class="tags"><li>Python</li><li>PyTorch</li><li>YOLOv8</li></ul>
+          <ul class="tags"><li>AIGC / AI</li><li>Python</li><li>PyTorch</li><li>YOLOv8</li></ul>
         </div>
       </details>
-      <details class="piece">
+      <details class="piece" id="p-other" data-role="embedded device">
         <summary><span class="year">2024</span><span class="name">其他实践</span><span class="meta">课程与团队</span></summary>
         <div class="panel">
           <p>STM32F4 与 FreeRTOS 课程设计。智慧病房的开源鸿蒙方案与文档整理是团队项目。</p>
@@ -317,11 +544,54 @@ button,summary{font-family:inherit;color:inherit}
     </div>
   </section>
 
-  <section class="sheet edge" id="contact">
-    <div class="contact">
+  <section class="block" id="honors">
+    <h2>荣誉证书</h2>
+    <p class="sec-sub">奖学金、荣誉称号、竞赛与证书。</p>
+    <div class="honor-grid">
+      <div class="honor-card">
+        <h3>奖学金</h3>
+        <ul><li>校特等奖学金 1 次</li><li>三等奖学金 2 次</li></ul>
+      </div>
+      <div class="honor-card">
+        <h3>荣誉称号</h3>
+        <ul><li>优秀学生干部</li><li>优秀团员</li><li>雷锋奖铜质奖</li></ul>
+      </div>
+      <div class="honor-card">
+        <h3>竞赛奖项</h3>
+        <ul>
+          <li>第九届全国大学生嵌入式芯片与系统设计竞赛东部赛区三等奖（第一完成人）</li>
+          <li>全国大学生职业规划大赛上海赛区成长赛道高教组优胜奖</li>
+        </ul>
+      </div>
+      <div class="honor-card">
+        <h3>证书与公益</h3>
+        <ul>
+          <li>CET-4（大学英语四级）</li>
+          <li>全国计算机二级（C 语言）</li>
+          <li>志愿服务累计 500 小时</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="worklife">
+    <h2>学生工作</h2>
+    <p class="sec-sub">任职时间与主要职责。</p>
+    <div class="work-item">
+      <div class="work-top"><span class="role">班级班长</span><span class="time">2023.09 – 至今</span></div>
+      <p>统筹班级日常事务与任务分工，带动同学参与课程与竞赛，协调小组协作并跟进进度。</p>
+    </div>
+    <div class="work-item">
+      <div class="work-top"><span class="role">辅导员助理 · 院团委外联部部长 · 党建中心监督考核部部长</span><span class="time">2025.09 – 2026.06</span></div>
+      <p>入学与课程答疑并归纳答复口径；统筹外联活动与对外联络；制定考核标准并落地日常监督。</p>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <h2>联系我</h2>
+    <p class="sec-sub">校招、实习与项目合作均可，附上岗位说明我一般当天回。</p>
+    <div class="contact-grid">
       <div>
-        <h2 class="reveal">约一次实习</h2>
-        <p class="lead reveal">校招和项目合作也可以。附上岗位说明，我一般当天回。</p>
         <div class="reach">
           <div class="row">
             <button type="button" class="copy" data-copy="19170280415@163.com"><span class="k">邮箱</span><span class="v">19170280415@163.com</span></button>
@@ -335,51 +605,251 @@ button,summary{font-family:inherit;color:inherit}
           <button type="button" class="copy" data-copy="2763583218"><span class="k">QQ</span><span class="v">2763583218</span></button>
         </div>
         <a class="gh" href="https://github.com/qing-feng522" target="_blank" rel="noopener noreferrer">github.com/qing-feng522</a>
+        <div><button type="button" class="print-btn">打印 / 存为 PDF</button></div>
       </div>
-      <aside class="side reveal">
+      <aside class="side">
         <div><span>所在地</span>上海</div>
         <div><span>到岗</span>可即时实习</div>
         <div><span>届别</span>2027 届本科</div>
-        <div><span>主投</span>嵌入式 / 端侧开发</div>
+        <div><span>主投方向</span><span id="sideRole">嵌入式 / 硬件联调</span></div>
       </aside>
     </div>
   </section>
 </main>
-
-<div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
 <footer class="foot">
-  <span>吕浩 · qingfeng-522.site</span>
+  <span>吕浩的个人网站 · qingfeng-522.site</span>
   <span>19355947571 · 微信 I2763583218 · QQ 2763583218</span>
 </footer>
+<div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+
+<div class="intro-mask closed" id="introMask" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="intro-card">
+    <p class="intro-kicker">吕浩 · 2027 届本科 · 上海</p>
+    <h2 id="introTitle">你想了解我的哪些方面？</h2>
+    <p class="intro-sub">选择一个方向，页面按这个方向排列技能和项目。</p>
+    <div class="intro-options">
+      <button type="button" class="intro-opt" data-role="embedded"><span class="opt-name">嵌入式</span><span class="opt-desc">C · STM32 · 外设联调 · 通信协议</span></button>
+      <button type="button" class="intro-opt" data-role="device"><span class="opt-name">端侧 / 鸿蒙</span><span class="opt-desc">OpenHarmony · ArkTS · 硬件联动</span></button>
+      <button type="button" class="intro-opt" data-role="aigc"><span class="opt-name">AIGC</span><span class="opt-desc">ComfyUI · Liblib · PyTorch · AI 出图</span></button>
+    </div>
+  </div>
+</div>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"吕浩","url":"https://qingfeng-522.site/","email":"mailto:19170280415@163.com","telephone":"+86-19355947571","alumniOf":{"@type":"CollegeOrUniversity","name":"上海建桥学院"},"sameAs":["https://github.com/qing-feng522"]}
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
 <script>
 (function(){
+  var ORDER=['direction','path','work'];
+  var PAD=20;
+  var dd=document.getElementById('dd');
+  var nav=document.getElementById('nav');
+  var header=document.getElementById('header');
+  var menuBtn=document.querySelector('.menu-btn');
+  var sheet=document.getElementById('sheet');
+  var current=null;
+  var closeTimer=0;
+
+  function panelOf(id){return document.getElementById('p-'+id);}
+  function triggerOf(id){return nav.querySelector('.trigger[data-menu="'+id+'"]');}
+  function place(id){
+    var panel=panelOf(id), trigger=triggerOf(id);
+    var w=panel.offsetWidth, h=panel.offsetHeight;
+    var triggerRect=trigger.getBoundingClientRect();
+    var headerRect=header.getBoundingClientRect();
+    var x=triggerRect.left-PAD;
+    var min=headerRect.left+12, max=headerRect.right-w-12;
+    if(x<min)x=min;
+    if(x>max)x=max;
+    x-=(dd.offsetParent||header).getBoundingClientRect().left;
+    dd.style.setProperty('--x',x+'px');
+    dd.style.setProperty('--w',w+'px');
+    dd.style.setProperty('--h',h+'px');
+  }
+  function openMenu(id){
+    clearTimeout(closeTimer);
+    if(id===current)return;
+    var panel=panelOf(id);
+    if(!current){
+      dd.classList.add('instant','snap');
+      var panels=dd.querySelectorAll('.panel');
+      for(var i=0;i<panels.length;i++){panels[i].classList.add('snap');panels[i].removeAttribute('data-state');}
+      place(id);
+      void dd.offsetWidth;
+      dd.classList.remove('snap');
+      for(var j=0;j<panels.length;j++)panels[j].classList.remove('snap');
+      dd.classList.add('open');
+      requestAnimationFrame(function(){dd.classList.remove('instant');});
+    }else{
+      var dir=ORDER.indexOf(id)>ORDER.indexOf(current)?1:-1;
+      panelOf(current).setAttribute('data-state',dir>0?'exit-left':'exit-right');
+      panel.classList.add('snap');
+      panel.setAttribute('data-state',dir>0?'exit-right':'exit-left');
+      void panel.offsetWidth;
+      panel.classList.remove('snap');
+      place(id);
+    }
+    panel.setAttribute('data-state','active');
+    var triggers=nav.querySelectorAll('.trigger');
+    for(var t=0;t<triggers.length;t++)triggers[t].setAttribute('aria-expanded',triggers[t].getAttribute('data-menu')===id?'true':'false');
+    current=id;
+  }
+  function closeMenu(){
+    dd.classList.remove('open');
+    if(current)panelOf(current).removeAttribute('data-state');
+    var triggers=nav.querySelectorAll('.trigger');
+    for(var t=0;t<triggers.length;t++)triggers[t].setAttribute('aria-expanded','false');
+    current=null;
+  }
+  function scheduleClose(ms){
+    if(ms===undefined)ms=140;
+    clearTimeout(closeTimer);
+    closeTimer=setTimeout(closeMenu,ms);
+  }
+  function closeSheet(){
+    sheet.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+    menuBtn.setAttribute('aria-label','打开菜单');
+  }
+  var triggers=nav.querySelectorAll('.trigger');
+  for(var i=0;i<triggers.length;i++){
+    (function(btn){
+      btn.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')openMenu(btn.getAttribute('data-menu'));});
+      btn.addEventListener('click',function(){
+        var id=btn.getAttribute('data-menu');
+        if(current===id)closeMenu(); else openMenu(id);
+      });
+    })(triggers[i]);
+  }
+  document.getElementById('story-link').addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')scheduleClose(60);});
+  nav.addEventListener('pointerenter',function(){clearTimeout(closeTimer);});
+  nav.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')scheduleClose();});
+  nav.addEventListener('focusout',function(e){if(!nav.contains(e.relatedTarget))scheduleClose(0);});
+  document.addEventListener('pointerdown',function(e){if(!nav.contains(e.target))closeMenu();});
+  window.addEventListener('resize',function(){if(current)place(current);});
+  menuBtn.addEventListener('click',function(){
+    var on=sheet.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',on?'true':'false');
+    menuBtn.setAttribute('aria-label',on?'关闭菜单':'打开菜单');
+  });
+  var sheetLinks=sheet.querySelectorAll('a');
+  for(var s=0;s<sheetLinks.length;s++)sheetLinks[s].addEventListener('click',closeSheet);
+
+  var ROLES={
+    embedded:{
+      title:'嵌入式软件开发实习',
+      lead:'计算机科学与技术 2027 届，熟悉 C 与 STM32 外设联调，做过传感器采集、通信上报与硬件排故，嵌入式竞赛东部赛区三等奖（第一完成人）。',
+      side:'嵌入式 / 硬件联调',
+      match:['embedded']
+    },
+    device:{
+      title:'端侧 / 鸿蒙软件开发实习',
+      lead:'计算机科学与技术 2027 届，基于 OpenHarmony / ArkTS 做过端侧应用与硬件联动，熟悉 STM32 与通信协议，项目覆盖采集、控制到云端上报。',
+      side:'端侧 / 鸿蒙开发',
+      match:['device','embedded']
+    },
+    aigc:{
+      title:'AIGC 创作与模型实践实习',
+      lead:'计算机科学与技术 2027 届，用 ComfyUI、Liblib 完成角色一致性出图与分镜剧本，同时有 PyTorch / YOLOv8 模型实践，能把 AI 工具链落到具体项目。',
+      side:'AIGC / 模型实践',
+      match:['aigc']
+    }
+  };
+  var titleEl=document.getElementById('roleTitle');
+  var leadEl=document.getElementById('roleLead');
+  var sideEl=document.getElementById('sideRole');
+  function urlRole(){var p=new URLSearchParams(location.search).get('role');return ROLES[p]?p:null;}
+  function storedRole(){try{var v=localStorage.getItem('role');if(ROLES[v])return v;}catch(e){}return null;}
+  function applyRole(role){
+    var cfg=ROLES[role];
+    titleEl.textContent=cfg.title;
+    leadEl.textContent=cfg.lead;
+    sideEl.textContent=cfg.side;
+    var picks=document.querySelectorAll('.role-pick');
+    for(var i=0;i<picks.length;i++)picks[i].classList.toggle('is-active',picks[i].getAttribute('data-role')===role);
+    var groups=document.querySelectorAll('.skill-group');
+    for(var g=0;g<groups.length;g++){
+      groups[g].classList.toggle('dim',cfg.match.indexOf(groups[g].getAttribute('data-role'))===-1);
+    }
+    var list=document.getElementById('projectList');
+    var pieces=[].slice.call(list.querySelectorAll('.piece'));
+    function hit(p){
+      var roles=(p.getAttribute('data-role')||'').split(/\s+/);
+      return roles.some(function(r){return cfg.match.indexOf(r)!==-1;});
+    }
+    pieces.sort(function(a,b){return (hit(a)?0:1)-(hit(b)?0:1);});
+    pieces.forEach(function(p){
+      var on=hit(p);
+      p.classList.toggle('match',on);
+      p.classList.toggle('dim',!on);
+      list.appendChild(p);
+    });
+  }
+  function setRole(role){
+    applyRole(role);
+    try{localStorage.setItem('role',role);}catch(e){}
+    var url=new URL(location.href);
+    url.searchParams.set('role',role);
+    history.replaceState(null,'',url);
+  }
+  var introMask=document.getElementById('introMask');
+  var lastFocus=null;
+  function openIntro(){
+    introMask.classList.remove('closed');
+    lastFocus=document.activeElement;
+    var first=introMask.querySelector('.intro-opt');
+    if(first)first.focus();
+  }
+  function closeIntro(){
+    introMask.classList.add('closed');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  var opts=introMask.querySelectorAll('.intro-opt');
+  for(var o=0;o<opts.length;o++){
+    opts[o].addEventListener('click',function(){setRole(this.getAttribute('data-role'));closeIntro();});
+  }
+  document.getElementById('repickBtn').addEventListener('click',openIntro);
+  var picks=document.querySelectorAll('.role-pick');
+  for(var p=0;p<picks.length;p++){
+    picks[p].addEventListener('click',function(){
+      setRole(this.getAttribute('data-role'));
+      closeMenu();
+      closeSheet();
+    });
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if(!introMask.classList.contains('closed')){closeIntro();return;}
+    if(current){var back=triggerOf(current);closeMenu();if(back)back.focus();}
+    closeSheet();
+  });
+  if(urlRole())setRole(urlRole()); else applyRole(urlRole()||storedRole()||'embedded');
+  if(!urlRole()&&!storedRole())openIntro();
+
+  var projectLinks=document.querySelectorAll('a[href^="#p-"]');
+  for(var n=0;n<projectLinks.length;n++){
+    projectLinks[n].addEventListener('click',function(){
+      var el=document.querySelector(this.getAttribute('href'));
+      if(el&&el.tagName==='DETAILS')el.open=true;
+    });
+  }
+
   var slides=[
     {name:'秋',file:'seasons/autumn.jpg'},
     {name:'夏',file:'seasons/summer.jpg'},
     {name:'冬',file:'seasons/winter.jpg'},
     {name:'春',file:'seasons/spring.jpg'}
   ];
-  var scrim='linear-gradient(90deg,rgba(20,22,17,.2),rgba(20,22,17,0) 55%)';
   var layers=document.querySelectorAll('.sky');
   var dots=document.querySelectorAll('#dots b');
   var label=document.getElementById('season');
-  var ready=[];
-  var current=-1;
+  var ready=[];var shown=-1;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function paint(i){
-    layers[i].style.backgroundImage=scrim+',url("'+slides[i].file+'")';
-  }
   function show(i){
-    current=i;
-    paint(i);
+    shown=i;
+    layers[i].style.backgroundImage='url("'+slides[i].file+'")';
     label.textContent=slides[i].name;
-    for(var d=0;d<dots.length;d++) dots[d].classList.toggle('on',d===i);
+    for(var d=0;d<dots.length;d++)dots[d].classList.toggle('on',d===i);
     for(var k=0;k<layers.length;k++){
       layers[k].style.opacity=k===i?'1':'0';
       layers[k].style.visibility=k===i?'visible':'hidden';
@@ -387,32 +857,28 @@ button,summary{font-family:inherit;color:inherit}
   }
   slides.forEach(function(slide,i){
     var img=new Image();
-    img.onload=function(){ready[i]=true;if(current<0) show(i);};
+    img.onload=function(){ready[i]=true;if(shown<0)show(i);};
     img.src=slide.file;
   });
-  function advance(){
-    if(current<0) return;
-    var next=(current+1)%slides.length;
-    if(!ready[next]) return;
-    show(next);
+  if(!reduced){
+    setInterval(function(){
+      if(shown<0)return;
+      var next=(shown+1)%slides.length;
+      if(!ready[next])return;
+      show(next);
+    },7000);
   }
-  if(!reduced) setInterval(advance,7000);
-  var nav=document.querySelector('.nav');
-  function paintNav(){nav.classList.toggle('scrolled',window.scrollY>window.innerHeight*0.72);}
-  paintNav();
-  window.addEventListener('scroll',paintNav,{passive:true});
+
+  function paintHeader(){header.classList.toggle('scrolled',window.scrollY>24);}
+  paintHeader();
+  window.addEventListener('scroll',paintHeader,{passive:true});
+
   function copyText(text){
     return new Promise(function(resolve,reject){
       var ta=document.createElement('textarea');
-      ta.value=text;
-      ta.setAttribute('readonly','');
-      ta.style.position='fixed';
-      ta.style.top='0';
-      ta.style.left='0';
-      ta.style.opacity='0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
+      ta.value=text;ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.left='0';ta.style.top='0';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
       var ok=false;
       try{ok=document.execCommand('copy');}catch(err){ok=false;}
       ta.remove();
@@ -421,56 +887,25 @@ button,summary{font-family:inherit;color:inherit}
       reject();
     });
   }
-  var toast=document.getElementById('toast');
-  var toastTimer;
-  [].slice.call(document.querySelectorAll('.copy')).forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var text=btn.getAttribute('data-copy');
-      copyText(text).then(function(){
-        btn.classList.add('done');
+  var toast=document.getElementById('toast');var toastTimer;
+  var copies=document.querySelectorAll('.copy');
+  for(var c=0;c<copies.length;c++){
+    copies[c].addEventListener('click',function(){
+      var btn=this;
+      copyText(btn.getAttribute('data-copy')).then(function(){
         toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer=setTimeout(function(){
-          btn.classList.remove('done');
-          toast.classList.remove('show');
-        },900);
+        toastTimer=setTimeout(function(){toast.classList.remove('show');},900);
       });
     });
-  });
-
-  if(!window.gsap) return;
-  gsap.registerPlugin(ScrollTrigger);
-  var mm=gsap.matchMedia();
-  mm.add('(prefers-reduced-motion: reduce)',function(){
-    gsap.set('.enter,.reveal',{autoAlpha:1,y:0,scale:1});
-  });
-  mm.add('(prefers-reduced-motion: no-preference)',function(){
-    gsap.set('.enter',{autoAlpha:0,y:28});
-    gsap.set('.sky',{scale:1.08});
-    var tl=gsap.timeline({defaults:{ease:'power3.out'}});
-    tl.to('.sky',{scale:1,duration:1.6,ease:'power2.out'},0);
-    tl.to('.enter',{autoAlpha:1,y:0,duration:.7,stagger:.08},.15);
-    setTimeout(function(){gsap.set('.enter',{autoAlpha:1,y:0});},2200);
-    gsap.utils.toArray('.reveal').forEach(function(el){
-      gsap.from(el,{
-        y:18,duration:.6,ease:'power3.out',
-        scrollTrigger:{trigger:el,start:'top 92%',once:true}
-      });
-    });
-  });
-  var links=document.querySelectorAll('.nav-links a');
-  var sections=[].slice.call(document.querySelectorAll('main section[id]'));
-  if('IntersectionObserver' in window){
-    var so=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(!en.isIntersecting) return;
-        for(var n=0;n<links.length;n++){
-          links[n].classList.toggle('active',links[n].getAttribute('href')==='#'+en.target.id);
-        }
-      });
-    },{rootMargin:'-40% 0px -45% 0px'});
-    sections.forEach(function(s){so.observe(s);});
   }
+
+  function openAll(){var ps=document.querySelectorAll('.piece');for(var i=0;i<ps.length;i++){ps[i].setAttribute('data-was-open',ps[i].open?'1':'0');ps[i].open=true;}}
+  function restoreAll(){var ps=document.querySelectorAll('.piece');for(var i=0;i<ps.length;i++)ps[i].open=ps[i].getAttribute('data-was-open')==='1';}
+  window.addEventListener('beforeprint',openAll);
+  window.addEventListener('afterprint',restoreAll);
+  var printers=document.querySelectorAll('.print-btn');
+  for(var b=0;b<printers.length;b++)printers[b].addEventListener('click',function(){openAll();window.print();setTimeout(restoreAll,300);});
 })();
 </script>
 </body>
